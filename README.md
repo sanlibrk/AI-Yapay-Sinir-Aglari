@@ -1,155 +1,119 @@
-# Yapay Sinir Ağları — Ders Projesi ve Deneyler
+# Yapay Sinir Ağları ve Makine Öğrenmesi
 
-**Araştırma sorusu:** Aynı sayısal hedefi tahmin ederken tek açıklayıcı değişken yerine 10 değişken kullanmak test hatasını nasıl değiştirir?
+**Ders projesi · Burak Şanlı**
 
-Bu ders uygulamasında Diabetes veri seti üzerinde basit ve çoklu doğrusal regresyon karşılaştırılır. Kod, veri, eğitim/test ayrımı, katsayılar, tahminler, grafikler ve rapor birlikte paylaşılır. **Basit model yalnız BMI'ı; çoklu model 10 özelliğin tamamını kullanır. Her ikisinin hedefi de bir yıl sonraki hastalık ilerleme puanıdır.**
+Sekiz ders notunu temel alan, beş deney grubu: regresyon, sınıflandırma, kümeleme, sinir ağları ve yapay zekâ temelleri. Her bölümde araştırma sorusu, yöntem, kod, ham ölçüm ve sonucun neyi gösterdiği birlikte bulunur.
 
-[![Google Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sanlibrk/AI-Yapay-Sinir-Aglari/blob/main/regresyon_odevi.ipynb)
+**[Akademik Rapor (PDF)](deneyler/rapor/Akademik_Rapor.pdf)** · **[Dört sunum (PDF)](#sunumlar)** · **[Çalıştır ve doğrula](#calistir-ve-dogrula)**
 
-[Adım adım rehber](docs/adim_adim_rehber.md) · [Bilimsel rapor](docs/bilimsel_rapor.md) · [Kısa PDF raporu](rapor.pdf) · [Python kodu](regresyon.py)
+## Çalışma dizini
 
-## Genişletilmiş ders projesi
+| Bölüm | Doğrudan aç |
+|---|---|
+| [01 · Doğrusal ve polinom regresyon](#regresyon) | [Yöntem](deneyler/regresyon/README.md) · [Kod](deneyler/regresyon/experiment.py) · [Ölçümler](deneyler/regresyon/sonuclar.json) · [Sunum PDF](deneyler/sunumlar/01_Dogrusal_ve_Polinom_Regresyon.pdf) |
+| [02 · Bayes, karar ağacı ve Random Forest](#siniflandirma) | [Yöntem](deneyler/siniflandirma/README.md) · [Kod](deneyler/siniflandirma/run_classification.py) · [Ölçümler](deneyler/siniflandirma/results/scores.csv) · [Sunum PDF](deneyler/sunumlar/02_Bayes_Karar_Agaci_Random_Forest.pdf) |
+| [03 · K-means ve Ward kümeleme](#kumeleme) | [Yöntem](deneyler/kumeleme/README.md) · [Kod](deneyler/kumeleme/experiment.py) · [Ölçümler](deneyler/kumeleme/sonuclar/sonuclar.json) · [Sunum PDF](deneyler/sunumlar/03_KMeans_ve_Kumeleme.pdf) |
+| [04 · ADALINE, MADALINE ve MLP](#sinir-aglari) | [Yöntem](deneyler/sinir_aglari/README.md) · [Kod](deneyler/sinir_aglari/neural_experiments.py) · [Ölçümler](deneyler/sinir_aglari/neural-results.json) · [Sunum PDF](deneyler/sunumlar/04_Sinir_Aglari_ve_YZ_Temelleri.pdf) |
+| [05 · Yapay zekâ temelleri](#yapay-zeka-temelleri) | [Yöntem](deneyler/temeller/README.md) · [Kod](deneyler/temeller/foundations.py) · [Ölçümler](deneyler/temeller/sonuclar.json) · [Sunum PDF](deneyler/sunumlar/04_Sinir_Aglari_ve_YZ_Temelleri.pdf) |
 
-[**Deneyler, ölçümler ve dört PDF sunumu**](deneyler/README.md): polinom regresyon, Bayes ve Random Forest, K-means ve Ward, ADALINE/MADALINE ve MLP, uzman sistemler, bulanık mantık, genetik algoritma, Hopfield ve Kohonen. Aşağıdaki özgün doğrusal regresyon ödevi ayrı olarak korunur.
+<a name="regresyon"></a>
 
-| Deney | Yöntem ve ölçüm | Sonuç |
-|---|---|---|
-| Doğrusal ve polinom regresyon | Diabetes, 353 eğitim + 89 sabit test. BMI polinom derecesi yalnız eğitimde 5 katla seçildi. | RMSE 63,73 → 53,85 (**%15,50 azalma**). MSE %28,60, MAE %18,11 düşük. BMI için derece 1 seçildi. |
-| Bayes ve Random Forest | Iris ve Wine’da aynı tabakalı test. Gaussian NB, tek ağaç, Random Forest ve çoğunluk karşılaştırıldı. | Iris orman ve NB 35/38 (**%92,11**); Wine orman 45/45 (**%100**), NB 44/45 (**%97,78**). |
-| K-means ve Ward | 150 Iris kaydı, 4 ölçekli özellik; 2–8 küme etiketsiz silüetle tarandı. | k=2, silüet **0,582**; 100/150 (**%66,67**) ve 50/150 (**%33,33**) küme payı. Paylar doğruluk değil. |
-| ADALINE, MADALINE ve MLP | Doğruluk tabloları ve Digits’te ayrı 450 örneklik test. | MADALINE XOR 4/4 (**%100**, bütün girişler); Digits MLP 433/450 (**%96,22**), lojistik 440/450 (**%97,78**). |
-| Yapay zekâ temelleri | Uzman kuralları, bulanık kontrol, eşit bütçeli genetik/rastgele arama, Hebb/Hopfield ve Kohonen. | İki arama da 6/50 (**%12**) optimum; Hopfield iki bit bozulmada 44/56 (**%78,57**) doğru geri çağırma. |
+## 01 · Doğrusal ve polinom regresyon
 
-[**Akademik Rapor PDF**](deneyler/rapor/Akademik_Rapor.pdf) · [Dört sunum, sekiz ders notunun kapsamı, her deneyin kodu ve ham ölçümler](deneyler/README.md)
+**Soru:** Tek başına BMI yerine 10 özellik kullanmak veya BMI’ı polinomla genişletmek test hatasını düşürüyor mu? Diabetes verisinde 353 eğitim ve 89 ayrı test örneği kullanıldı. Polinom derecesi yalnız eğitimde beş katlı doğrulamayla seçildi.
 
-Yeni deneylerin doğrulaması: depo kökünde `python -m pip install -r requirements.txt`, ardından `python deneyler/dogrula.py`. Eski ödevin Colab defteri aşağıdaki regresyon çalışmasına aittir; yeni deneyler ayrı Python giriş noktalarıdır.
+| Sonuç | BMI | 10 özellik | Göreli hata azalması |
+|---|---:|---:|---:|
+| RMSE | 63,73 | 53,85 | **%15,50** |
+| MAE | 52,26 | 42,79 | **%18,11** |
+| MSE | 4.061,83 | 2.900,19 | **%28,60** |
 
-## Özgün regresyon ödevi
+BMI için en iyi doğrulama sonucu derece 1’den geldi. R², 0,2334’ten 0,4526’ya çıktı; doğruluk yüzdesi değildir.
 
-## 1. Nereden başlamalıyım?
+[Grafikler](regresyon_grafikleri.png) · [Özgün ödevin ayrıntılı anlatımı](docs/ozgun_regresyon_odevi.md) · [Özgün ödevin Colab defteri](https://colab.research.google.com/github/sanlibrk/AI-Yapay-Sinir-Aglari/blob/main/regresyon_odevi.ipynb)
 
-| Amacın | Açacağın dosya | Sonraki adım |
-|---|---|---|
-| Önce ne yapıldığını anlamak | Bu README | Veri ve sonuç bölümlerini oku. |
-| Kurulum yapmadan çalıştırmak | [Colab defteri](https://colab.research.google.com/github/sanlibrk/AI-Yapay-Sinir-Aglari/blob/main/regresyon_odevi.ipynb) | **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullan. |
-| Her adımı açıklamasıyla takip etmek | [Adım adım rehber](docs/adim_adim_rehber.md) | Colab veya bilgisayar yolunu seç. |
-| Yöntemi ve bulguları incelemek | [Bilimsel rapor](docs/bilimsel_rapor.md) | Özet → yöntem → bulgular → tartışma sırasını izle. |
-| Çıktıyı yazdırmak | [PDF raporu](rapor.pdf) | Üç sayfalık özeti indir. |
-| Hesaplanan sayıları görmek | [Sonuçlar](sonuclar.csv) | `Bolum=Test` satırlarını karşılaştır. |
+[Ayrıntılı yöntem](deneyler/regresyon/README.md) · [Çalıştırılabilir kod](deneyler/regresyon/experiment.py) · [Ham sonuçlar](deneyler/regresyon/sonuclar.json)
 
-## 2. Veri seti ve modeller
+<a name="siniflandirma"></a>
 
-**Diabetes:** 442 kişi, 10 başlangıç özelliği ve tek bir sayısal hedef. Özellikler yaş (`age`), cinsiyet kodu (`sex`), vücut kitle indeksi (`bmi`), ortalama kan basıncı (`bp`) ve altı serum ölçümüdür (`s1`–`s6`). Hedef doğrudan kan şekeri değil, bir yıl sonraki hastalık ilerleme puanıdır. Eksik değer yoktur.
+## 02 · Bayes, karar ağacı ve Random Forest
 
-| Özellik | Basit doğrusal regresyon | Çoklu doğrusal regresyon |
-|---|---|---|
-| Açıklayıcı değişken sayısı | 1 | 10 |
-| Girdiler | `bmi` | `age`, `sex`, `bmi`, `bp`, `s1`–`s6` |
-| Model | $\hat y=b_0+b_1\,bmi$ | $\hat y=b_0+\sum_{j=1}^{10}b_jx_j$ |
-| Tahmin edilen hedef | Hastalık ilerleme puanı | Aynı hastalık ilerleme puanı |
-| Katsayıları bulma yöntemi | En küçük kareler | En küçük kareler |
+**Soru:** Gaussian Naive Bayes, Gini temelli tek ağaç ve bootstrap kullanan orman, çoğunluk sınıfı tahminini ne kadar geçiyor? Iris ve Wine’da modeller aynı tabakalı test ayrımında ölçüldü; 3 × 5 çapraz doğrulama yalnız eğitimde yapıldı.
 
-Buradaki basit/çoklu ayrımı açıklayıcı değişken sayısını belirtir; ağ katmanı sayısını belirtmez. Bu çalışma `LinearRegression` kullanır; epoch ve öğrenme hızı ayarlanmaz.
-
-## 3. Deney nasıl yapıldı?
-
-1. `load_diabetes(as_frame=True, scaled=False)` ile ham özellikler alındı.
-2. BMI, basit modelin tek girdisi olarak test sonuçlarına bakılmadan belirlendi.
-3. `test_size=0.20, random_state=42` ile **353 eğitim ve 89 test** örneği ayrıldı. İki model aynı kişileri kullanır.
-4. Her modelin katsayıları yalnız eğitim örnekleriyle `fit` edildi. Bu uygulamada standartlaştırma yapılmadı.
-5. Eğitim ve test tahminleri `predict` ile elde edildi; MSE, RMSE, MAE ve R² hesaplandı.
-6. Veri ayrımı, katsayılar, test tahminleri ve ölçütler CSV; grafikler PNG olarak kaydedildi.
-
-`sample_id` satır kimliği, `split` eğitim/test bilgisidir. Bu sütunlar model girdisi değildir. Ayrım veri dosyasında da saklanır; kod aynı ayrımı sabit tohumla yeniden oluşturur.
-
-## 4. Test sonuçları
-
-| Model | MSE ↓ | RMSE ↓ | MAE ↓ | R² ↑ |
+| Test | Çoğunluk | Gaussian NB | Karar ağacı | Random Forest |
 |---|---:|---:|---:|---:|
-| Basit doğrusal regresyon | 4061,8259 | 63,7325 | 52,2600 | 0,2334 |
-| Çoklu doğrusal regresyon | 2900,1936 | 53,8534 | 42,7941 | 0,4526 |
+| Iris | 12/38 (%31,58) | 35/38 (%92,11) | 34/38 (%89,47) | 35/38 (%92,11) |
+| Wine | 18/45 (%40,00) | 44/45 (%97,78) | 43/45 (%95,56) | 45/45 (%100) |
 
-↓ Düşük olması, ↑ yüksek olması daha iyi bir sonuçtur. Tam hassasiyetli değerler ve eğitim sonuçları [sonuclar.csv](sonuclar.csv) dosyasındadır.
+Iris’te Bayes ve orman eşit; Wine’da fark yalnızca bir test örneği (**2,22 yüzde puan**). [Karşılaştırma grafiği](deneyler/siniflandirma/results/classification.svg) · [Tekil tahminler](deneyler/siniflandirma/results/predictions.csv)
 
-Bu test bölünmesinde çoklu modelin **RMSE değeri yaklaşık %15,50 daha düşüktür**:
+[Ayrıntılı yöntem](deneyler/siniflandirma/README.md) · [Çalıştırılabilir kod](deneyler/siniflandirma/run_classification.py) · [Ham sonuçlar](deneyler/siniflandirma/results/scores.csv)
 
-$$\frac{63.7325-53.8534}{63.7325}\times100\approx15.50\%$$
+<a name="kumeleme"></a>
 
-- **MSE:** Hataların karelerinin ortalaması; büyük hatalara daha fazla ağırlık verir.
-- **RMSE:** MSE'nin karekökü; hastalık ilerleme puanıyla aynı birimdedir.
-- **MAE:** Mutlak hataların ortalaması; çoklu modelde yaklaşık 42,79 puandır.
-- **R²:** Hedefteki değişimin açıklanmasını özetler. **Yüzde doğruluk değildir** ve negatif olabilir.
+## 03 · K-means ve Ward kümeleme
 
-Eğitim/test RMSE değerleri basit modelde **62,08 / 63,73**, çoklu modelde **53,56 / 53,85** bulunmuştur. Bu ayrımda farklar küçüktür; farklı bölünmelerde sonuçlar değişebilir. Tek bölünme kullanıldığı için istatistiksel anlamlılık veya genel üstünlük iddiası kurulmaz. Katsayılar nedensel etki kanıtlamaz.
+**Soru:** Iris’in dört özelliği, tür etiketleri olmadan kaç kümeye ayrışıyor? StandardScaler ile ölçeklenen 150 örnekte, 2–8 küme silüetle tarandı. Tür etiketi yalnız sonradan ARI ve NMI hesabında kullanıldı.
 
-## 5. Grafikler ne gösteriyor?
+| Yöntem | Silüet | ARI | NMI | Küme dağılımı |
+|---|---:|---:|---:|---|
+| K-means, k=2 | **0,582** | 0,568 | 0,734 | 100/150 (%66,67), 50/150 (%33,33) |
+| Ward, k=2 | 0,577 | 0,544 | 0,692 | 101/150 (%67,33), 49/150 (%32,67) |
+| K-means, k=3 (sonradan kontrol) | 0,460 | 0,620 | 0,659 | 53/150 (%35,33), 50/150 (%33,33), 47/150 (%31,33) |
 
-![Basit regresyon doğrusu, test tahminleri ve hata karşılaştırması](regresyon_grafikleri.png)
+Silüet iki kümeyi seçti; etiketle uyumu ölçen ARI ise üç kümede yükseldi. Küme payları doğruluk değil. [Kümeleme grafiği](deneyler/kumeleme/sonuclar/kumeleme.png) · [Her örneğin kümesi](deneyler/kumeleme/sonuclar/ornek_kumeleri.csv)
 
-- **Üst sol:** BMI ile hedefin ilişkisi ve yalnız eğitim verisinden öğrenilen doğru.
-- **Üst sağ / alt sol:** İki modelin testteki gerçek ve tahmin değerleri. Kesikli köşegen kusursuz tahmini gösterir.
-- **Alt sağ:** Test RMSE ve MAE karşılaştırması; daha alçak sütun daha düşük hatadır.
+[Ayrıntılı yöntem](deneyler/kumeleme/README.md) · [Çalıştırılabilir kod](deneyler/kumeleme/experiment.py) · [Ham sonuçlar](deneyler/kumeleme/sonuclar/sonuclar.json)
 
-Basit modelin eğitimden bulunan denklemi:
+<a name="sinir-aglari"></a>
 
-```text
-Tahmin = -131.8738 + 10.7628 × BMI
-```
+## 04 · ADALINE, MADALINE ve MLP
 
-Çoklu modelin bütün katsayıları [katsayilar.csv](katsayilar.csv) dosyasında bulunur.
+**Soru:** Tek doğrusal eleman hangi mantık fonksiyonunda yetersiz kalır? Çok katmanlı bir ağ, rakam tanıma testinde doğrusal karşılaştırmayı geçiyor mu?
 
-## 6. Nasıl çalıştırırım?
+- **LMS kullanan ADALINE:** AND 4/4 (%100), XOR 2/4 (%50). Tek doğrusal sınır XOR’u ayıramaz.
+- **MADALINE Rule I:** XOR 4/4 (%100). Bu, dört olası girişin tamamıdır; bağımsız test değildir.
+- **Digits:** 450 ayrılmış test örneğinde çoğunluk 46/450 (%10,22), MLP 433/450 (%96,22), lojistik regresyon 440/450 (%97,78). Lojistik bu ayrımda **7 örnek, 1,56 yüzde puan** önde.
 
-### En kısa yol: Google Colab
+[Ayrıntılı yöntem](deneyler/sinir_aglari/README.md) · [Çalıştırılabilir kod](deneyler/sinir_aglari/neural_experiments.py) · [Ham sonuçlar](deneyler/sinir_aglari/neural-results.json)
 
-1. Üstteki **Google Colab'da aç** düğmesine bas.
-2. **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullan.
-3. Altı kod hücresinin sonuçlarını ve grafiği incele. Veri setini ayrıca yüklemen gerekmez.
+<a name="yapay-zeka-temelleri"></a>
 
-Colab'da yaptığın değişiklikler bu depoya otomatik yazılmaz. Dosyaları indirme ve hücreleri anlama adımları [ayrıntılı rehberdedir](docs/adim_adim_rehber.md).
+## 05 · Yapay zekâ temelleri
 
-### Bilgisayarda çalıştırma
+| Yöntem | Deney ve bulgu |
+|---|---|
+| Uzman sistem ve bulanık mantık | Aynı sıcaklık ve yük örneklerinde öncelikli kurallar ile Sugeno fan komutu karşılaştırıldı. Komutun yüzdesi başarım değil. |
+| Genetik algoritma | 12 öğeli sırt çantasında kesin optimum 47. Eşit bütçedeki genetik ve rastgele arama, ayrı ayrı **6/50 (%12)** koşuda optimum buldu. |
+| Hebb ve Hopfield | Bir bit bozulmada **16/16 (%100)**, iki bit bozulmada **44/56 (%78,57)** doğru geri çağırma. |
+| Kohonen SOM | Ayrı sentetik testte kuantalama hatası **0,1090 → 0,0677** düştü. |
 
-Python **3.11 veya üstü** kurulu olmalı. Terminalde:
+[Sekiz ders PDF’inin kapsam haritası](deneyler/temeller/README.md). CNN, RNN ve Transformer kavramsal olarak ele alındı; bu projede eğitilip kıyaslanmadı.
+
+[Ayrıntılı yöntem](deneyler/temeller/README.md) · [Çalıştırılabilir kod](deneyler/temeller/foundations.py) · [Ham sonuçlar](deneyler/temeller/sonuclar.json)
+
+## Sunumlar
+
+1. [Doğrusal ve polinom regresyon](deneyler/sunumlar/01_Dogrusal_ve_Polinom_Regresyon.pdf) · 8 slayt
+2. [Bayes, karar ağacı ve Random Forest](deneyler/sunumlar/02_Bayes_Karar_Agaci_Random_Forest.pdf) · 8 slayt
+3. [K-means ve Ward kümeleme](deneyler/sunumlar/03_KMeans_ve_Kumeleme.pdf) · 7 slayt
+4. [ADALINE, MADALINE ve MLP ve yapay zekâ temelleri](deneyler/sunumlar/04_Sinir_Aglari_ve_YZ_Temelleri.pdf) · 11 slayt
+
+[**Akademik Rapor (12 sayfa)**](deneyler/rapor/Akademik_Rapor.pdf) sunumlardan ayrıdır. Deney protokolleri, sonuç tabloları, sınırlar ve yeniden üretim adımlarını içerir.
+
+<a name="calistir-ve-dogrula"></a>
+
+## Çalıştır ve doğrula
+
+Python 3.11 veya üstü ile depo kökünde:
 
 ```bash
-git clone https://github.com/sanlibrk/AI-Yapay-Sinir-Aglari.git
-cd AI-Yapay-Sinir-Aglari
 python -m pip install -r requirements.txt
-python regresyon.py
+python deneyler/dogrula.py
 ```
 
-Windows'ta `python` komutu tanınmıyorsa `py`; macOS/Linux'ta gerekiyorsa `python3` kullan. Git kurulu değilse **Code → Download ZIP** ile indirip arşivi aç; terminali `regresyon.py` dosyasının bulunduğu klasörde aç. Sanal ortam kurulumu ve sık karşılaşılan hatalar [rehberde](docs/adim_adim_rehber.md) açıklanır.
+Doğrulayıcı beş deney grubunu yeniden çalıştırır ve kayıtlı JSON/CSV sonuçlarıyla karşılaştırır. Kurulumdan sonra ek veri indirme veya API anahtarı gerekmez. [Dosya bütünlüğü](SHA256SUMS) · [Deney ve PDF üretim dosyaları](deneyler/README.md)
 
-Kod CSV ve PNG çıktılarını kendi bulunduğu klasöre yazar. Notebook bu dosyaları notebook çalışma dizinine yazar. PDF ve Markdown raporlar önceden hazırlanmıştır; kod bunları yeniden üretmez.
+## Ölçümleri nasıl okumalı?
 
-## 7. Dosya haritası
-
-```text
-.
-├── README.md                    # Projeye giriş, sonuç ve çalışma yolu
-├── regresyon.py                 # Tek komutla çalıştırılabilir uygulama
-├── regresyon_odevi.ipynb         # Açıklamalı, çıktıları kayıtlı notebook
-├── requirements.txt             # Deneyde kullanılan paket sürümleri
-├── diabetes_veri_seti.csv        # Ham özellikler, hedef ve eğitim/test bilgisi
-├── sonuclar.csv                 # Eğitim ve test hata ölçümleri
-├── katsayilar.csv               # Sabit terimler ve özellik katsayıları
-├── test_tahminleri.csv           # Testte gerçek değer, tahmin ve artıklar
-├── regresyon_grafikleri.png     # Dört panelli karşılaştırma
-├── rapor.pdf                    # Yazdırılabilir kısa rapor
-└── docs/
-    ├── adim_adim_rehber.md      # Başlangıç seviyesinde uygulama rehberi
-    ├── bilimsel_rapor.md        # Amaç, yöntem, bulgular ve tartışma
-    └── deney_ortami.json        # Çalıştırılan Python/paket sürümleri ve ayarlar
-```
-
-`test_tahminleri.csv` içindeki artık, **gerçek değer − tahmin** olarak tanımlanır. Pozitif artık eksik tahmin, negatif artık fazla tahmin anlamına gelir.
-
-Deneyin Python/paket sürümleri ve ayarları [deney_ortami.json](docs/deney_ortami.json) dosyasında; dosya bütünlüğü için SHA-256 özetleri [SHA256SUMS](SHA256SUMS) dosyasındadır.
-
-## 8. Kaynaklar
-
-1. [scikit-learn — Diabetes veri seti](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset).
-2. [scikit-learn — LinearRegression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html).
-3. [Özgün veri sayfası](https://www4.stat.ncsu.edu/~boos/var.select/diabetes.html).
-4. Efron, B., Hastie, T., Johnstone, I. ve Tibshirani, R. (2004). *Least Angle Regression*. The Annals of Statistics, 32(2), 407–499. [doi:10.1214/009053604000000067](https://doi.org/10.1214/009053604000000067).
+Ham sonuç, payda ve anlamlı olduğu yerde yüzde birlikte verilir. İki oranın farkı yüzde puandır; hata düşüşü başlangıç değerine göre yazılır. R², silüet, ARI ve NMI birer doğruluk yüzdesi değildir. Bulgular kullanılan veri, ayrım ve ölçüm koşullarıyla sınırlıdır.
