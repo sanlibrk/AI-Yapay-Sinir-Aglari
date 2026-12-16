@@ -4,7 +4,7 @@ Bu rehber, projeyi ilk kez açan bir öğrencinin hangi dosyaya bakacağını, k
 
 ## 1. Önce projede yolunu bul
 
-1. [Depo ana sayfasını](https://github.com/sanlibrk/Yapay-Sinir-A-lar-A-) aç ve README'yi oku. Burada çalışmanın amacı ve kısa sonuçları bulunur.
+1. [Depo ana sayfasını](https://github.com/sanlibrk/AI-Yapay-Sinir-Aglari) aç ve README'yi oku. Burada çalışmanın amacı ve kısa sonuçları bulunur.
 2. Konuyu anlamak için [PDF raporuna](../rapor.pdf) bak. Ayrıntılı yöntem, denklemler ve kaynaklar için [bilimsel raporu](bilimsel_rapor.md) aç.
 3. Kodu adım adım görmek için [notebook'u](../regresyon_odevi.ipynb), tek dosya olarak görmek için [regresyon.py](../regresyon.py) dosyasını aç.
 4. Sayısal karşılaştırmayı [sonuclar.csv](../sonuclar.csv), görsel karşılaştırmayı [regresyon_grafikleri.png](../regresyon_grafikleri.png) üzerinden incele.
@@ -15,7 +15,7 @@ Yalnız sonuçları okumak istiyorsan kurulum yapman gerekmez. Deneyi yeniden ç
 
 Colab, Python kodunu tarayıcıda çalıştırır; bilgisayarına Python kurman gerekmez.
 
-1. **[Notebook'u Google Colab'da aç](https://colab.research.google.com/github/sanlibrk/Yapay-Sinir-A-lar-A-/blob/main/regresyon_odevi.ipynb).** Çalıştırmak için Google hesabınla oturum açman istenebilir.
+1. **[Notebook'u Google Colab'da aç](https://colab.research.google.com/github/sanlibrk/AI-Yapay-Sinir-Aglari/blob/main/regresyon_odevi.ipynb).** Çalıştırmak için Google hesabınla oturum açman istenebilir.
 2. Üstte **Bağlan / Connect** düğmesini görüyorsan tıkla ve çalışma ortamının açılmasını bekle.
 3. Menüden **Çalışma zamanı → Tümünü çalıştır** seç. İngilizce arayüzde karşılığı **Runtime → Run all** şeklindedir; menü adları arayüz diline göre değişebilir.
 4. Hücrelerin tamamlanmasını bekle. Her hücrenin solunda çalıştırma numarası görünür. Dosya indirme veya veri yükleme adımı yoktur; veri seti scikit-learn içinde hazırdır.
@@ -47,11 +47,11 @@ Bir kütüphane bulunamadı hatası alırsan üst tarafa yeni bir kod hücresi e
 Bilgisayarında **Python 3.11 veya daha yeni bir sürüm** bulunmalı. Git kuruluysa terminalde:
 
 ```bash
-git clone https://github.com/sanlibrk/Yapay-Sinir-A-lar-A-.git
-cd Yapay-Sinir-A-lar-A-
+git clone https://github.com/sanlibrk/AI-Yapay-Sinir-Aglari.git
+cd AI-Yapay-Sinir-Aglari
 ```
 
-Git kullanmıyorsan depo sayfasında **Code → Download ZIP** seç, ZIP'i çıkar ve çıkarılan proje klasöründe terminal aç. ZIP klasörünün adı genellikle `Yapay-Sinir-A-lar-A--main` olur. Adını kontrol et; Git ile indirilen klasör adıyla aynı olmak zorunda değildir.
+Git kullanmıyorsan depo sayfasında **Code → Download ZIP** seç, ZIP'i çıkar ve çıkarılan proje klasöründe terminal aç. ZIP klasörünün adı genellikle `AI-Yapay-Sinir-Aglari-main` olur. Adını kontrol et; Git ile indirilen klasör adıyla aynı olmak zorunda değildir.
 
 Windows'ta Dosya Gezgini ile `regresyon.py` dosyasının bulunduğu klasöre gir. Adres çubuğuna `cmd` yazıp Enter'a bas: Komut İstemi o klasörde açılır. macOS/Linux'ta terminal açıp `cd` ile aynı klasöre git.
 

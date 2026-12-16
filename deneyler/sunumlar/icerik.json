@@ -1,0 +1,623 @@
+[
+  {
+    "index": 1,
+    "file": "01_Dogrusal_ve_Polinom_Regresyon.pdf",
+    "title": "Doğrusal ve polinom regresyon",
+    "subtitle": "Aynı hedefte değişken sayısı ve model esnekliği, görülmemiş örneklerde tahmin hatasını nasıl değiştiriyor?",
+    "accent": "#7ADEBE",
+    "footer": "Diabetes, 442 hasta kaydı  /  Deney: regresyon",
+    "pages": [
+      {
+        "title": "Veri ve bağımsız test",
+        "lead": "Ölçülen hedef bir yıl sonraki hastalık ilerleme puanı.",
+        "body": [
+          [
+            "Girdi ve hedef",
+            "442 gözlem. 10 başlangıç özelliği: yaş, cinsiyet kodu, BMI, kan basıncı ve altı serum ölçümü."
+          ],
+          [
+            "Ortak bölünme",
+            "353 eğitim, 89 test. Her model aynı kişilerin kaydı üzerinde karşılaştırılır. Satır kimliği veya split işareti modele girmez."
+          ],
+          [
+            "Testin rolü",
+            "Beş katlı iç doğrulama sadece 353 eğitim kaydını kullanır. Derece seçildikten sonra 89 test kaydı bir kez değerlendirilir."
+          ]
+        ]
+      },
+      {
+        "title": "En küçük kareler ve artık",
+        "lead": "Model katsayıları, eğitimdeki kare hata toplamını en aza indirir.",
+        "body": [
+          [
+            "Basit model",
+            "Tek özellik BMI. Eğitimden öğrenilen denklem yaklaşık −131,87 + 10,76 × BMI."
+          ],
+          [
+            "Çoklu model",
+            "Sabit terim artı 10 özelliğin ağırlıklı toplamı. Bir katsayı, diğer girdiler sabitken modelin tahminindeki değişimi özetler."
+          ],
+          [
+            "Artık nasıl okunur?",
+            "Gerçek − tahmin pozitifse eksik, negatifse fazla tahmin. Katsayılardan nedensellik çıkarılmaz."
+          ]
+        ]
+      },
+      {
+        "title": "Model esnekliği ve doğrulama",
+        "lead": "1, 2, 3, 5, 9 ve 15. dereceler aynı beş katla sınandı.",
+        "body": [
+          [
+            "Derece 1 / 3 / 9",
+            "Ortalama doğrulama RMSE sırasıyla 62,50 / 62,86 / 62,80. Düşük derece bu deneyde seçildi."
+          ],
+          [
+            "Derece 15 neden seçilmedi?",
+            "Eğitim RMSE 60,45 olsa da ortalama doğrulama RMSE 3410,72. Tek bir doğrulama katında 16.796,64 ile aşırı uç hata oluştu."
+          ],
+          [
+            "Yanlılık ve varyans",
+            "Daha esnek model eğitim hatasını azaltabilir. Bu örnekte yüksek derece, görülen veriye hassaslaşıp yeni örnekleri çok kötü tahmin etti."
+          ]
+        ]
+      },
+      {
+        "title": "On değişken test hatasını düşürdü",
+        "lead": "Sabit 89 örneklik test kümesi. Düşük RMSE daha iyi.",
+        "body": [
+          [
+            "%15,50 daha düşük RMSE",
+            "63,73 → 53,85 puan. Payda, yalnız BMI ile kurulan modelin hatasıdır."
+          ],
+          [
+            "Polinom kazancı görülmedi",
+            "Yalnız BMI ile en düşük eğitim içi doğrulama hatasını derece 1 verdi."
+          ]
+        ],
+        "bars": [
+          [
+            "Ortalama referansı",
+            73.2225,
+            "73,22"
+          ],
+          [
+            "Doğrusal, BMI",
+            63.7325,
+            "63,73"
+          ],
+          [
+            "Doğrusal, 10 girdi",
+            53.8534,
+            "53,85"
+          ]
+        ],
+        "max": 80
+      },
+      {
+        "title": "Polinom derecesini nasıl seçtik?",
+        "lead": "Her kat kendi önişlemesini ve modelini yalnız kendi eğitim satırlarında öğrenir.",
+        "body": [
+          [
+            "Adaylar",
+            "1, 2, 3, 5, 9 ve 15. derecelerin doğrulama RMSE’si sırasıyla 62,50; 62,73; 62,86; 62,96; 62,80 ve 3410,72."
+          ],
+          [
+            "Ayrı test",
+            "Derece 1 seçildikten sonra 89 test kaydında RMSE 63,73. On değişkenli modelin 53,85 sonucu aynı testten gelir ama farklı girdi seti kullanır."
+          ],
+          [
+            "Yüzdelik hesap",
+            "(63,73 − 53,85) / 63,73 ≈ %15,50. Benzer şekilde MSE %28,60 ve MAE %18,11 azalır. Bunlar doğruluk değildir."
+          ]
+        ]
+      },
+      {
+        "title": "Tahmin grafikleri ve dört ölçüt",
+        "lead": "MSE büyük hataları daha ağır tartar. RMSE ve MAE hedefle aynı birimdedir.",
+        "body": [
+          [
+            "Çoklu model",
+            "Test MSE 2.900,19; RMSE 53,85; MAE 42,79; R² 0,4526."
+          ],
+          [
+            "Nasıl okunur?",
+            "R² yüzde doğruluk değildir. Grafikte köşegene yakınlık tahminin gerçek değere yakın olduğunu gösterir."
+          ]
+        ],
+        "image": "../regresyon_grafikleri.png"
+      },
+      {
+        "title": "Sonucun sınırı ve tekrar yolu",
+        "lead": "Kullanılan veri, bölünme, katsayılar ve tahminler depoda izlenebilir.",
+        "body": [
+          [
+            "Tek bölünme",
+            "Sonuç bu test bölümüne aittir. Başka veri setleri, klinik kullanım veya nedensellik hakkında hüküm kurulmaz."
+          ],
+          [
+            "Çalıştırma",
+            "Depo kökünden: python deneyler/regresyon/experiment.py. Mevcut regresyon_odevi.ipynb ayrı olarak korunur."
+          ],
+          [
+            "Sözlü savunma",
+            "Neden testte derece seçmiyoruz? Testi seçimde kullanırsak yeni veri üzerindeki performansı olduğundan iyi ölçebiliriz."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "file": "02_Bayes_Karar_Agaci_Random_Forest.pdf",
+    "title": "Bayes ve ağaç tabanlı sınıflandırma",
+    "subtitle": "Iris ve Wine üzerinde olasılıksal model, tek ağaç ve orman aynı test bölümlerinde karşılaştırılıyor.",
+    "accent": "#F9C783",
+    "footer": "Iris ve Wine  /  Deney: sınıflandırma",
+    "pages": [
+      {
+        "title": "Koşullu olasılık ve Bayes",
+        "lead": "Önsel bilgi, gözlenen kanıtın olasılığıyla güncellenir.",
+        "body": [
+          [
+            "Formül",
+            "P(A | B) = P(B | A) × P(A) / P(B). Çarpım kuralı bağımsızlık gerektirmez."
+          ],
+          [
+            "Ders örneği",
+            "Önsel %0,8, duyarlılık %98 ve yanlış pozitif %3 ise P(pozitif) = 0,008 × 0,98 + 0,992 × 0,03 = 0,0376."
+          ],
+          [
+            "Sonuç",
+            "P(A | pozitif) = 0,00784 / 0,0376 ≈ %20,85. Bu bir koşullu olasılık örneği; tanı kararı veya model doğruluğu değil."
+          ]
+        ]
+      },
+      {
+        "title": "Gaussian Naive Bayes",
+        "lead": "Sınıf verildiğinde özelliklerin koşullu bağımsız olduğu kabul edilir.",
+        "body": [
+          [
+            "Sınıfa göre puan",
+            "Önsel sınıf payı ile her özellik için sınıfa özgü Gaussian yoğunluğu birleştirilir. Log uzayı küçük sayıların çarpımı yerine toplama sağlar."
+          ],
+          [
+            "Neden hızlı?",
+            "Her sınıf ve her özellik için ortalama ve varyans öğrenir. Özellikler birbirine bağlıysa bu varsayım zayıflar."
+          ],
+          [
+            "Uygulama",
+            "Çiçek ölçümleri ile şarap kimyası sürekli özelliklerdir. Bu nedenle Gaussian NB kullanıldı."
+          ]
+        ]
+      },
+      {
+        "title": "Ağaçtan ormana",
+        "lead": "Tek ağaç bir karar dizisi öğrenir. Orman birçok ağacın tahminini birleştirir.",
+        "body": [
+          [
+            "Saflık",
+            "Gini = 1 − Σp². Bölme, alt düğümlerin örnek sayısına göre ağırlıklı safsızlığını azaltır."
+          ],
+          [
+            "Bootstrap ve rastgele özellikler",
+            "Her ağaç farklı bir geri koymalı örnek alabilir. Her bölmede rastgele özellik alt kümesi ağaçların benzerliğini azaltır."
+          ],
+          [
+            "OOB, ayrı test değildir",
+            "Bir ağacın bootstrap dışında kalan örnekleri OOB ölçümünde kullanılabilir. Bu çalışmanın ana karşılaştırması ayrı test parçalarıdır."
+          ]
+        ]
+      },
+      {
+        "title": "Test ve çapraz doğrulama farklı sorular sorar",
+        "lead": "%25 sınıf oranını koruyan sabit test parçası ve yalnız eğitimde 3 × 5 tekrar.",
+        "body": [
+          [
+            "Iris",
+            "150 örnek, 4 özellik; testte 38 örnek. NB ve orman test doğruluğunda eşit. Eğitim içi CV ortalaması %96,76 ve %96,17."
+          ],
+          [
+            "Wine",
+            "178 örnek, 13 özellik; testte 45 örnek. Orman testte %100, CV’de %97,50. Fark tek test bölünmesine özgü olabilir."
+          ],
+          [
+            "Doğruluk ve makro F1",
+            "Doğruluk tüm doğru tahminlerin payıdır. Makro F1, sınıfların F1 puanlarına eşit ağırlık verir."
+          ]
+        ]
+      },
+      {
+        "title": "Wine testinde orman 45/45 yaptı",
+        "lead": "Bu sonuç 45 test örneğinin tamamını ifade eder. Evrensel başarı iddiası değildir.",
+        "body": [
+          [
+            "Karşılaştırma",
+            "Gaussian NB 44/45, tek karar ağacı 43/45, orman 45/45. Orman ile NB arasında bir test örneği var."
+          ],
+          [
+            "Iris’te beraberlik",
+            "Gaussian NB ve orman 35/38 (%92,11), tek ağaç 34/38 (%89,47)."
+          ]
+        ],
+        "bars": [
+          [
+            "Çoğunluk",
+            40.0,
+            "%40,00"
+          ],
+          [
+            "Gaussian NB",
+            97.78,
+            "%97,78"
+          ],
+          [
+            "Karar ağacı",
+            95.56,
+            "%95,56"
+          ],
+          [
+            "Random Forest",
+            100,
+            "%100,00"
+          ]
+        ],
+        "max": 100
+      },
+      {
+        "title": "Koşullu olasılık: kavanoz hesabı",
+        "lead": "İki kavanoz eşit olasılıkla seçiliyor. Mavi top gözlenince seçilen kavanozun olasılığı değişir.",
+        "body": [
+          [
+            "Olabilirlik",
+            "A: 3 mavi ve 4 sarı. B: 5 mavi ve 2 sarı. P(mavi | A) = 3/7, P(mavi | B) = 5/7."
+          ],
+          [
+            "Toplam olasılık",
+            "P(mavi) = (3/7 + 5/7) / 2 = 4/7 (%57,14). Bu, kavanoz henüz bilinmiyorken mavi gelme olasılığıdır."
+          ],
+          [
+            "Sonsal olasılık",
+            "P(A | mavi) = 3/8 (%37,50), P(B | mavi) = 5/8 (%62,50). Koşulun yönü önemlidir."
+          ]
+        ]
+      },
+      {
+        "title": "Karışıklık matrisi ve deneyin sınırı",
+        "lead": "Model farkını sınıf bazında ve ham tahminlerden kontrol edin.",
+        "body": [
+          [
+            "Hangi hata?",
+            "Karışıklık matrisi gerçek sınıf ile tahmin edilen sınıfın birlikte sayımıdır. Köşegen doğru tahminleri verir."
+          ],
+          [
+            "Kontrol noktaları",
+            "Çoğunluk tahmini referanstır. Parametreler test sonuçlarından seçilmedi. Küçük test kümelerinde tek örnek birkaç yüzde puan eder."
+          ],
+          [
+            "Tekrar",
+            "run_classification.py ve sonuç klasörü, sabit bölünmeyi, fold ölçümlerini ve ham tahminleri birlikte saklar."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "file": "03_KMeans_ve_Kumeleme.pdf",
+    "title": "K-means ve hiyerarşik kümeleme",
+    "subtitle": "Iris türleri modele verilmeden, ölçümlerin geometrisinin hangi küme yapısını desteklediği inceleniyor.",
+    "accent": "#AEBEFF",
+    "footer": "Iris  /  Deney: kümeleme",
+    "pages": [
+      {
+        "title": "K-means neyi azaltır?",
+        "lead": "Her örnek, en yakın merkezine atanır. Merkezler tekrar hesaplanır.",
+        "body": [
+          [
+            "Amaç",
+            "Örneklerle bağlı oldukları merkez arasındaki kareli Öklid uzaklıklarını toplar. İterasyon sabit noktaya doğru ilerler."
+          ],
+          [
+            "Ölçekleme",
+            "Dört özelliğe StandardScaler uygulandı. Büyük ölçekli bir özelliğin uzaklık hesabına tek başına hâkim olması önlenir."
+          ],
+          [
+            "Başlangıç etkisi",
+            "Her k için 30 başlangıç, sabit tohum 42. PCA yalnız iki boyutlu görselleştirme için, öğrenme dört özellikte yapıldı."
+          ]
+        ]
+      },
+      {
+        "title": "İç ve dış ölçütler",
+        "lead": "Modeli seçmek ve etiketle benzerliğini sonradan ölçmek iki ayrı işlemdir.",
+        "body": [
+          [
+            "Silüet",
+            "Bir örneğin kendi kümesine yakınlığını en yakın komşu kümeyle karşılaştırır. Daha yüksek değer bu veri için daha net ayrım demektir."
+          ],
+          [
+            "ARI ve NMI",
+            "ARI şansa göre düzeltilmiş eşleşmeyi, NMI bölümlemelerin ortak bilgisini özetler. Bu skorlar yüzde doğruluk değildir."
+          ],
+          [
+            "Etiket sızıntısını önle",
+            "Küme seçimi k=2,…,8 arasında sadece silüetle yapıldı. Tür etiketleri ancak seçimden sonra kullanıldı."
+          ]
+        ]
+      },
+      {
+        "title": "K-means ve Ward farklı yollar izliyor",
+        "lead": "Aynı standartlaştırılmış özelliklerde ve aynı seçilen k ile karşılaştırma.",
+        "body": [
+          [
+            "K-means",
+            "Silüet 0,5818; ARI 0,5681; NMI 0,7337. Küme boyutları 100 / 50."
+          ],
+          [
+            "Ward",
+            "Başta her örnek ayrı bir kümeyken, küme içi varyans artışını sınırlayan birleşmeler yapar. Silüet 0,5770; ARI 0,5438."
+          ],
+          [
+            "Üç kümeye zorlarsak",
+            "K-means k=3 için silüet 0,4599’a inerken ARI 0,6201’e yükselir. Geometrik ayrım ile tür uyumu aynı hedef değildir."
+          ]
+        ]
+      },
+      {
+        "title": "Etiketsiz silüet k = 2’yi seçti",
+        "lead": "Iris’te üç tür etiketi vardır. İç ölçüt, iki kümenin daha belirgin ayrıldığını gösterdi.",
+        "body": [
+          [
+            "0,582 silüet",
+            "K-means k=2 için. Aynı k değerinde Ward 0,577 verdi."
+          ],
+          [
+            "Örnek payları",
+            "100/150 = %66,7 ve 50/150 = %33,3. Bu yüzdeler sınıflandırma doğruluğu değildir."
+          ]
+        ],
+        "image": "kumeleme/sonuclar/kumeleme.png"
+      },
+      {
+        "title": "Küme sayısı değişince ne değişti?",
+        "lead": "Silüet etiket görmez; ARI ve NMI gerçek türler açıklanınca hesaplanır.",
+        "body": [
+          [
+            "K-means, k=2",
+            "Silüet 0,582; ARI 0,568; NMI 0,734. Küme boyutları 100 ve 50; payları %66,67 ve %33,33."
+          ],
+          [
+            "Ward, k=2",
+            "Silüet 0,577; ARI 0,544; NMI 0,692. Küme boyutları 101 ve 49."
+          ],
+          [
+            "K-means, k=3",
+            "Silüet 0,460; ARI 0,620; NMI 0,659. Etiketle örtüşme (ARI) artarken etiketsiz ölçüt düşebilir."
+          ]
+        ]
+      },
+      {
+        "title": "Keşif analizi, yeni veri testi değil",
+        "lead": "Model seçimi ve iç ölçüt aynı 150 kayıtta. Bu tasarımın yorumu keşif düzeyinde kalır.",
+        "body": [
+          [
+            "Güçlü taraf",
+            "Örnek-küme eşleşmeleri ve k taraması CSV’de. Küme kimlikleri keyfî sayılardır, farklı çalıştırmalarda yer değiştirebilir."
+          ],
+          [
+            "Zayıf taraf",
+            "K-means küresel ve benzer yoğunlukta kümeler için daha uygundur. Aykırı değer ve ölçek seçimi sonuçları etkileyebilir."
+          ],
+          [
+            "Sonraki adım",
+            "Tohum, örnekleme ve alternatif uzaklıklar değiştiğinde kümelerin kararlılığını incelemek."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "file": "04_Sinir_Aglari_ve_YZ_Temelleri.pdf",
+    "title": "Sinir ağları ve yapay zekâ temelleri",
+    "subtitle": "ADALINE ve MADALINE’den modern MLP’ye. Öğrenen modelleri, kural tabanlı kararlar ve arama deneyleriyle birlikte ele alıyoruz.",
+    "accent": "#F49AB4",
+    "footer": "Deneyler: sinir ağları ve temeller  /  Öğretim örnekleri",
+    "pages": [
+      {
+        "title": "Ders ailesi ve deney ayrımı",
+        "lead": "Bir modelin neyi, hangi veriyle öğrendiği karşılaştırmadan önce tanımlanır.",
+        "body": [
+          [
+            "Denetimli",
+            "Etiket vardır. Regresyon sayısal çıktı; sınıflandırma sınıf etiketi üretir."
+          ],
+          [
+            "Denetimsiz",
+            "Sınıf etiketine gerek yoktur. K-means bölümleme, Kohonen SOM bir harita üzerinde düzenleme öğrenir."
+          ],
+          [
+            "Diğer yaklaşımlar",
+            "Uzman sistem kuralları kullanır, bulanık mantık dereceli üyelikle çalışır, genetik algoritma arama yapar."
+          ]
+        ]
+      },
+      {
+        "title": "ADALINE doğrusal hata ile öğrenir",
+        "lead": "Eşikli sınıf çıktısı, eğitimde güncellenen sürekli çıkıştan ayrılır.",
+        "body": [
+          [
+            "Sürekli çıkış",
+            "net = w·x + b. LMS güncellemesi w ← w + η(t − net)x, b ← b + η(t − net). Sınıfı yalnız karar aşamasında işaret belirler."
+          ],
+          [
+            "AND ve XOR",
+            "Sabit deneyde AND 4/4, XOR 2/4. XOR iki sınıfı tek doğruyla ayırmaya izin vermez."
+          ],
+          [
+            "El yazısı ile fark",
+            "Notlardaki eşik çıktı üzerinden güncellemeyi klasik LMS ile karıştırmıyoruz. Kod sürekli net hatasını kullanır."
+          ]
+        ]
+      },
+      {
+        "title": "Öğrenme biçimi ve mimari neden ayrıdır?",
+        "lead": "Etiket, ödül veya veri geometrisi öğrenme sinyalini değiştirir.",
+        "body": [
+          [
+            "Denetimli ve denetimsiz",
+            "Regresyon, sınıflandırma ve ADALINE hedefi görür. K-means ve Kohonen eğitimde tür etiketi kullanmaz."
+          ],
+          [
+            "Pekiştirmeli öğrenme",
+            "Ajan durumları gözler, eylem seçer ve ödüle göre politikasını iyileştirir. Bu dosyadaki karşılaştırma bir pekiştirmeli öğrenme ölçümü değildir."
+          ],
+          [
+            "Mimari ve donanım",
+            "CNN yerel örüntülere, RNN sıra durumuna, Transformer dikkat mekanizmasına dayanır. Bu üçü ve donanım burada ölçülmedi."
+          ]
+        ]
+      },
+      {
+        "title": "MADALINE iki doğrusal parçayı birleştirir",
+        "lead": "Eğitim örneği iki ADALINE biriminin birleşimiyle XOR ayrımını gösterir.",
+        "body": [
+          [
+            "Rule I",
+            "Pozitif hedef yanlışken eşiğe en yakın aday birim güncellenir. Negatif hedef yanlışken pozitif netli birimler güncellenir."
+          ],
+          [
+            "Sonuç",
+            "XOR doğruluk tablosunda 4/4, iki epoch. Bu dört satır eğitimde de kullanıldığı için bağımsız test başarısı değil."
+          ],
+          [
+            "Mimari farkı",
+            "Çıkış katmanı mantıksal OR davranışı verir. Tek çizgi yerine birden çok doğrusal bölüm birleşir."
+          ]
+        ]
+      },
+      {
+        "title": "Digits testinde lojistik regresyon önde",
+        "lead": "450 sınıf oranı korunmuş test örneği. Ölçekleme yalnız eğitimde öğrenilir.",
+        "body": [
+          [
+            "Fark",
+            "Lojistik: 440/450, MLP: 433/450. Aradaki fark 7 örnek veya 1,56 yüzde puan."
+          ],
+          [
+            "Neden önemli?",
+            "Daha karmaşık modelin her zaman daha iyi olacağı varsayılmaz. Bu tek bölünmede lojistik daha başarılı."
+          ]
+        ],
+        "bars": [
+          [
+            "Çoğunluk",
+            10.22,
+            "%10,22"
+          ],
+          [
+            "Lojistik",
+            97.78,
+            "%97,78"
+          ],
+          [
+            "MLP",
+            96.22,
+            "%96,22"
+          ]
+        ],
+        "max": 100
+      },
+      {
+        "title": "MLP’de öğrenme ve genelleme",
+        "lead": "Gizli katmanlar, doğrusal olmayan dönüşümlerden temsil öğrenir.",
+        "body": [
+          [
+            "İleri ve geri akış",
+            "İleri geçiş tahmini, kayıp ise hatayı üretir. Geri yayılım zincir kuralıyla gradyanları katmanlara dağıtır."
+          ],
+          [
+            "Eğitim ayarları",
+            "Öğrenme hızı güncellemenin büyüklüğünü, epoch veri üzerinden geçişi, batch adım başına örnek sayısını belirtir."
+          ],
+          [
+            "Aşırı öğrenme",
+            "Eğitim hatası düşerken yeni veride hata artabilir. Digits MLP’nin erken durdurması test setini kullanmaz."
+          ]
+        ]
+      },
+      {
+        "title": "Kurallar, bulanıklık ve genetik arama",
+        "lead": "Buradaki küçük deneyler algoritmanın davranışını gösterir.",
+        "body": [
+          [
+            "Uzman ve bulanık sistem",
+            "Beş sınır kontrolü ile termal kurallar; dört Sugeno kuralı ile örnek fan komutları. %20 ve %100 komut düzeyi, doğruluk değil."
+          ],
+          [
+            "Genetik algoritma",
+            "12 ögeli çantada kesin optimum 47. Elli ayrı tohumda, eşit 108 değerlendirme hakkıyla, GA ve rastgele arama 6/50 optimum buldu (%12)."
+          ],
+          [
+            "Yorum",
+            "Bu bütçe ve problemde GA lehine güçlü kanıt yok. Küçük aramada tüm uygun çözümler taranarak referans üretildi."
+          ]
+        ]
+      },
+      {
+        "title": "Hopfield ve Kohonen farklı şeyler öğrenir",
+        "lead": "Biri örüntüye geri döner, diğeri girdileri komşuluk düzenine yerleştirir.",
+        "body": [
+          [
+            "Hopfield ve Hebb",
+            "Hebb tipi simetrik ağırlıklarla iki 8 bit örüntü saklandı. Bir bit bozuksa 16/16, iki bit bozuksa 44/56 (%78,57) geri çağırma."
+          ],
+          [
+            "Kohonen SOM",
+            "120 sentetik eğitim, 60 ayrı test örneği. Ortalama kuantalama hatası 0,1090’dan 0,0677’ye indi."
+          ],
+          [
+            "Sınır",
+            "Hopfield sonucu iki özel örüntüye, SOM sonucu tek sentetik veri üretimine aittir."
+          ]
+        ]
+      },
+      {
+        "title": "Öğrenme kurallarını karıştırmamak",
+        "lead": "Hebb birlikte etkinliği güçlendirir; Delta, bir hedef hatasına göre ağırlık değiştirir.",
+        "body": [
+          [
+            "ADALINE",
+            "LMS, hedef ile doğrusal net girdi arasındaki farkı kullanır. Eşik tahminde uygulanır; sınıf hatasıyla ağırlık güncellemesiyle aynı değildir."
+          ],
+          [
+            "MADALINE",
+            "Kural I, yanlış ağ çıktısında ilgili gizli birimleri düzeltir. İki turda 4/4 XOR; bu dört girişin tamamı, bağımsız test değildir."
+          ],
+          [
+            "MLP",
+            "64 gizli birim, iç doğrulamayla erken durdurma ve ayrı 450 test. Lojistik 440/450, MLP 433/450: 7 örnek, 1,56 yüzde puan fark."
+          ]
+        ]
+      },
+      {
+        "title": "Hangi problem için hangi yöntem?",
+        "lead": "Başarı ölçütü, verinin ve sorunun türüne göre seçilir.",
+        "body": [
+          [
+            "Bir sayı tahmin et",
+            "Regresyon: RMSE ve MAE ile hata, R² ile açıklanan değişim. Katlar ve ayrı testleri karıştırma."
+          ],
+          [
+            "Bir kategori veya yapı bul",
+            "Sınıflandırmada doğruluk ve makro F1. Kümelemede silüet ve etiket varsa sonradan ARI/NMI."
+          ],
+          [
+            "Savunmada anlat",
+            "Her deney için önce soru, sonra ölçüt ve payda, en son neyi göstermediği."
+          ]
+        ]
+      }
+    ]
+  }
+]

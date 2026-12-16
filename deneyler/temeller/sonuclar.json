@@ -1,0 +1,112 @@
+{
+  "expert_and_fuzzy": [
+    {
+      "temp": 45,
+      "load": 35,
+      "sensor": true,
+      "expert": [
+        "normal",
+        "R4: diğer durumlar"
+      ],
+      "fan_pct": 20.0
+    },
+    {
+      "temp": 65,
+      "load": 35,
+      "sensor": true,
+      "expert": [
+        "hızlandır",
+        "R3: sıcaklık en az 65 veya yük en az 75"
+      ],
+      "fan_pct": 47.5
+    },
+    {
+      "temp": 64,
+      "load": 75,
+      "sensor": true,
+      "expert": [
+        "hızlandır",
+        "R3: sıcaklık en az 65 veya yük en az 75"
+      ],
+      "fan_pct": 68.225
+    },
+    {
+      "temp": 85,
+      "load": 85,
+      "sensor": true,
+      "expert": [
+        "durdur",
+        "R2: sıcaklık en az 85"
+      ],
+      "fan_pct": 100.0
+    },
+    {
+      "temp": 86,
+      "load": 85,
+      "sensor": false,
+      "expert": [
+        "incele",
+        "R1: sensör verisi geçersiz"
+      ],
+      "fan_pct": null
+    }
+  ],
+  "bag_problem": {
+    "optimum": 47,
+    "budget_per_seed": 108,
+    "ga": {
+      "hits": 6,
+      "trials": 50,
+      "hit_pct": 12.0,
+      "mean_best": 44.22
+    },
+    "random": {
+      "hits": 6,
+      "trials": 50,
+      "hit_pct": 12.0,
+      "mean_best": 44.06
+    }
+  },
+  "hopfield": [
+    {
+      "flips": 0,
+      "recovered": 2,
+      "trials": 2,
+      "recall_pct": 100.0
+    },
+    {
+      "flips": 1,
+      "recovered": 16,
+      "trials": 16,
+      "recall_pct": 100.0
+    },
+    {
+      "flips": 2,
+      "recovered": 44,
+      "trials": 56,
+      "recall_pct": 78.57142857142857
+    },
+    {
+      "flips": 3,
+      "recovered": 48,
+      "trials": 112,
+      "recall_pct": 42.857142857142854
+    }
+  ],
+  "som": {
+    "train_n": 120,
+    "seed": 42,
+    "initial": {
+      "mean_quantization_error": 0.10903953661225475,
+      "topographic_errors": 44,
+      "test_n": 60,
+      "topographic_error_pct": 73.33333333333333
+    },
+    "trained": {
+      "mean_quantization_error": 0.06767004410749113,
+      "topographic_errors": 0,
+      "test_n": 60,
+      "topographic_error_pct": 0.0
+    }
+  }
+}

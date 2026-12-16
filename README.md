@@ -1,19 +1,37 @@
-# Yapay Sinir Ağları — Basit ve Çoklu Doğrusal Regresyon
+# Yapay Sinir Ağları — Ders Projesi ve Deneyler
 
 **Araştırma sorusu:** Aynı sayısal hedefi tahmin ederken tek açıklayıcı değişken yerine 10 değişken kullanmak test hatasını nasıl değiştirir?
 
 Bu ders uygulamasında Diabetes veri seti üzerinde basit ve çoklu doğrusal regresyon karşılaştırılır. Kod, veri, eğitim/test ayrımı, katsayılar, tahminler, grafikler ve rapor birlikte paylaşılır. **Basit model yalnız BMI'ı; çoklu model 10 özelliğin tamamını kullanır. Her ikisinin hedefi de bir yıl sonraki hastalık ilerleme puanıdır.**
 
-[![Google Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sanlibrk/Yapay-Sinir-A-lar-A-/blob/main/regresyon_odevi.ipynb)
+[![Google Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sanlibrk/AI-Yapay-Sinir-Aglari/blob/main/regresyon_odevi.ipynb)
 
 [Adım adım rehber](docs/adim_adim_rehber.md) · [Bilimsel rapor](docs/bilimsel_rapor.md) · [Kısa PDF raporu](rapor.pdf) · [Python kodu](regresyon.py)
+
+## Genişletilmiş ders projesi
+
+[**Deneyler, ölçümler ve dört PDF sunumu**](deneyler/README.md): polinom regresyon, Bayes ve Random Forest, K-means ve Ward, ADALINE/MADALINE ve MLP, uzman sistemler, bulanık mantık, genetik algoritma, Hopfield ve Kohonen. Aşağıdaki özgün doğrusal regresyon ödevi ayrı olarak korunur.
+
+| Deney | Yöntem ve ölçüm | Sonuç |
+|---|---|---|
+| Doğrusal ve polinom regresyon | Diabetes, 353 eğitim + 89 sabit test. BMI polinom derecesi yalnız eğitimde 5 katla seçildi. | RMSE 63,73 → 53,85 (**%15,50 azalma**). MSE %28,60, MAE %18,11 düşük. BMI için derece 1 seçildi. |
+| Bayes ve Random Forest | Iris ve Wine’da aynı tabakalı test. Gaussian NB, tek ağaç, Random Forest ve çoğunluk karşılaştırıldı. | Iris orman ve NB 35/38 (**%92,11**); Wine orman 45/45 (**%100**), NB 44/45 (**%97,78**). |
+| K-means ve Ward | 150 Iris kaydı, 4 ölçekli özellik; 2–8 küme etiketsiz silüetle tarandı. | k=2, silüet **0,582**; 100/150 (**%66,67**) ve 50/150 (**%33,33**) küme payı. Paylar doğruluk değil. |
+| ADALINE, MADALINE ve MLP | Doğruluk tabloları ve Digits’te ayrı 450 örneklik test. | MADALINE XOR 4/4 (**%100**, bütün girişler); Digits MLP 433/450 (**%96,22**), lojistik 440/450 (**%97,78**). |
+| Yapay zekâ temelleri | Uzman kuralları, bulanık kontrol, eşit bütçeli genetik/rastgele arama, Hebb/Hopfield ve Kohonen. | İki arama da 6/50 (**%12**) optimum; Hopfield iki bit bozulmada 44/56 (**%78,57**) doğru geri çağırma. |
+
+[**Akademik Rapor PDF**](deneyler/rapor/Akademik_Rapor.pdf) · [Dört sunum, sekiz ders notunun kapsamı, her deneyin kodu ve ham ölçümler](deneyler/README.md)
+
+Yeni deneylerin doğrulaması: depo kökünde `python -m pip install -r requirements.txt`, ardından `python deneyler/dogrula.py`. Eski ödevin Colab defteri aşağıdaki regresyon çalışmasına aittir; yeni deneyler ayrı Python giriş noktalarıdır.
+
+## Özgün regresyon ödevi
 
 ## 1. Nereden başlamalıyım?
 
 | Amacın | Açacağın dosya | Sonraki adım |
 |---|---|---|
 | Önce ne yapıldığını anlamak | Bu README | Veri ve sonuç bölümlerini oku. |
-| Kurulum yapmadan çalıştırmak | [Colab defteri](https://colab.research.google.com/github/sanlibrk/Yapay-Sinir-A-lar-A-/blob/main/regresyon_odevi.ipynb) | **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullan. |
+| Kurulum yapmadan çalıştırmak | [Colab defteri](https://colab.research.google.com/github/sanlibrk/AI-Yapay-Sinir-Aglari/blob/main/regresyon_odevi.ipynb) | **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullan. |
 | Her adımı açıklamasıyla takip etmek | [Adım adım rehber](docs/adim_adim_rehber.md) | Colab veya bilgisayar yolunu seç. |
 | Yöntemi ve bulguları incelemek | [Bilimsel rapor](docs/bilimsel_rapor.md) | Özet → yöntem → bulgular → tartışma sırasını izle. |
 | Çıktıyı yazdırmak | [PDF raporu](rapor.pdf) | Üç sayfalık özeti indir. |
@@ -95,8 +113,8 @@ Colab'da yaptığın değişiklikler bu depoya otomatik yazılmaz. Dosyaları in
 Python **3.11 veya üstü** kurulu olmalı. Terminalde:
 
 ```bash
-git clone https://github.com/sanlibrk/Yapay-Sinir-A-lar-A-.git
-cd Yapay-Sinir-A-lar-A-
+git clone https://github.com/sanlibrk/AI-Yapay-Sinir-Aglari.git
+cd AI-Yapay-Sinir-Aglari
 python -m pip install -r requirements.txt
 python regresyon.py
 ```

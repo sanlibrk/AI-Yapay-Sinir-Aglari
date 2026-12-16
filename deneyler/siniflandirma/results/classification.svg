@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" role="img">
+<title>Iris ve Wine sınıflandırma deneyleri: test doğruluğu ve makro F1</title>
+<rect width="920" height="490" rx="24" fill="#102331"/>
+<g font-family="sans-serif" fill="#f0f7f8">
+<text x="38" y="55" font-size="31" font-weight="700">Dört model, iki veri seti</text>
+<text x="40" y="83" font-size="15" fill="#abd1d6">Ayrılmış test kümesi · doğruluk ve makro F1 (%)</text>
+<text x="40" y="134" font-size="22" font-weight="700">Iris</text>
+<text x="40" y="170" font-size="16">Çoğunluk</text>
+<rect x="40" y="177" width="82.11" height="10" rx="4" fill="#52dfc1"/>
+<text x="309" y="187" font-size="12">31.6%</text>
+<rect x="40" y="195" width="41.60" height="10" rx="4" fill="#f6b063"/>
+<text x="309" y="205" font-size="12">16.0%</text>
+<text x="40" y="239" font-size="16">Gaussian NB</text>
+<rect x="40" y="246" width="239.47" height="10" rx="4" fill="#52dfc1"/>
+<text x="309" y="256" font-size="12">92.1%</text>
+<rect x="40" y="264" width="239.97" height="10" rx="4" fill="#f6b063"/>
+<text x="309" y="274" font-size="12">92.3%</text>
+<text x="40" y="308" font-size="16">Karar ağacı</text>
+<rect x="40" y="315" width="232.63" height="10" rx="4" fill="#52dfc1"/>
+<text x="309" y="325" font-size="12">89.5%</text>
+<rect x="40" y="333" width="233.17" height="10" rx="4" fill="#f6b063"/>
+<text x="309" y="343" font-size="12">89.7%</text>
+<text x="40" y="377" font-size="16">Random Forest</text>
+<rect x="40" y="384" width="239.47" height="10" rx="4" fill="#52dfc1"/>
+<text x="309" y="394" font-size="12">92.1%</text>
+<rect x="40" y="402" width="239.97" height="10" rx="4" fill="#f6b063"/>
+<text x="309" y="412" font-size="12">92.3%</text>
+<text x="490" y="134" font-size="22" font-weight="700">Wine</text>
+<text x="490" y="170" font-size="16">Çoğunluk</text>
+<rect x="490" y="177" width="104.00" height="10" rx="4" fill="#52dfc1"/>
+<text x="759" y="187" font-size="12">40.0%</text>
+<rect x="490" y="195" width="49.52" height="10" rx="4" fill="#f6b063"/>
+<text x="759" y="205" font-size="12">19.0%</text>
+<text x="490" y="239" font-size="16">Gaussian NB</text>
+<rect x="490" y="246" width="254.22" height="10" rx="4" fill="#52dfc1"/>
+<text x="759" y="256" font-size="12">97.8%</text>
+<rect x="490" y="264" width="254.73" height="10" rx="4" fill="#f6b063"/>
+<text x="759" y="274" font-size="12">98.0%</text>
+<text x="490" y="308" font-size="16">Karar ağacı</text>
+<rect x="490" y="315" width="248.44" height="10" rx="4" fill="#52dfc1"/>
+<text x="759" y="325" font-size="12">95.6%</text>
+<rect x="490" y="333" width="248.68" height="10" rx="4" fill="#f6b063"/>
+<text x="759" y="343" font-size="12">95.6%</text>
+<text x="490" y="377" font-size="16">Random Forest</text>
+<rect x="490" y="384" width="260.00" height="10" rx="4" fill="#52dfc1"/>
+<text x="759" y="394" font-size="12">100.0%</text>
+<rect x="490" y="402" width="260.00" height="10" rx="4" fill="#f6b063"/>
+<text x="759" y="412" font-size="12">100.0%</text>
+<text x="40" y="465" font-size="14" fill="#52dfc1">● Doğruluk</text>
+<text x="163" y="465" font-size="14" fill="#f6b063">● Makro F1</text></g></svg>
