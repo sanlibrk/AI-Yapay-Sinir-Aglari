@@ -6,6 +6,27 @@ Sekiz ders notunu temel alan, beş deney grubu: regresyon, sınıflandırma, kü
 
 **[Akademik Rapor (PDF)](deneyler/rapor/Akademik_Rapor.pdf)** · **[Dört sunum (PDF)](#sunumlar)** · **[Çalıştır ve doğrula](#calistir-ve-dogrula)**
 
+## Önce veri: Ne kullandık?
+
+| Gerçek veri | Boyut ve hedef | Projede nasıl işlendi? |
+|---|---|---|
+| **Diabetes** | 442 kişi, 10 başlangıç ölçümü, bir yıl sonraki ilerleme puanı | 353 eğitim + 89 test; BMI ve 10 özellikli modeller aynı testte kıyaslandı. [Gerçek kayıt ve kaynak](docs/veri-setleri.md) |
+| **Iris** | 150 çiçek, 4 santimetre ölçümü, 3 tür | Bayes ve ağaçlar tür tahmin etti. K-means ve Ward tür etiketini görmeden grupladı. [Gerçek ölçümler](docs/veri-setleri.md) |
+| **Wine** | 178 analiz, 13 kimyasal ölçüm, 3 çeşit sınıfı | Gaussian NB, tek ağaç ve orman aynı 45 test örneğinde karşılaştırıldı. [Laboratuvar örneği](docs/veri-setleri.md) |
+| **Digits** | 1.797 el yazısı görüntüsü, 8 × 8 piksel, 10 rakam sınıfı | Lojistik regresyon ve MLP aynı 450 ayrılmış görüntüde değerlendirildi. [Gerçek test örnekleri](deneyler/sunumlar/veri_kaniti.json) |
+
+[**Dört veri setinin kaynakları, sütunları ve gerçek test kayıtları**](docs/veri-setleri.md) · [**Hareketli Iris gösterimi**](#iris-canli)
+
+Bunlar gerçek ölçüm ve görüntülerden derlenen küçük öğretim veri setleridir. AND/XOR, kural/fan, sırt çantası, Hopfield ve SOM bölümleri ise sentetik ya da kontrollü örnektir.
+
+<a name="iris-canli"></a>
+
+### K-means, ölçümlerden kümeye nasıl gidiyor?
+
+![Gerçek Iris örneklerinde küme merkezleri ve atamaların beş tur boyunca değişimi](deneyler/sunumlar/canli/iris-kmeans.gif)
+
+[Adım adım etkileşimli HTML’i indir](https://raw.githubusercontent.com/sanlibrk/AI-Yapay-Sinir-Aglari/main/deneyler/sunumlar/canli/iris-kmeans.html) ve tarayıcıda aç. İki veya üç küme seçebilir, gerçek ölçümleri inceleyebilir ve son turda tür etiketlerini karşılaştırabilirsin. Bu oynatma bir sabit başlangıcı gösterir; 30 başlangıçlı rapor deneyinin yerine geçmez. PCA yalnız görünüm içindir.
+
 ## Çalışma dizini
 
 | Bölüm | Doğrudan aç |
@@ -94,12 +115,12 @@ Silüet iki kümeyi seçti; etiketle uyumu ölçen ARI ise üç kümede yükseld
 
 ## Sunumlar
 
-1. [Doğrusal ve polinom regresyon](deneyler/sunumlar/01_Dogrusal_ve_Polinom_Regresyon.pdf) · 8 slayt
-2. [Bayes, karar ağacı ve Random Forest](deneyler/sunumlar/02_Bayes_Karar_Agaci_Random_Forest.pdf) · 8 slayt
-3. [K-means ve Ward kümeleme](deneyler/sunumlar/03_KMeans_ve_Kumeleme.pdf) · 7 slayt
-4. [ADALINE, MADALINE ve MLP ve yapay zekâ temelleri](deneyler/sunumlar/04_Sinir_Aglari_ve_YZ_Temelleri.pdf) · 11 slayt
+1. [Doğrusal ve polinom regresyon](deneyler/sunumlar/01_Dogrusal_ve_Polinom_Regresyon.pdf) · 9 slayt
+2. [Bayes, karar ağacı ve Random Forest](deneyler/sunumlar/02_Bayes_Karar_Agaci_Random_Forest.pdf) · 9 slayt
+3. [K-means ve Ward kümeleme](deneyler/sunumlar/03_KMeans_ve_Kumeleme.pdf) · 8 slayt
+4. [ADALINE, MADALINE ve MLP ve yapay zekâ temelleri](deneyler/sunumlar/04_Sinir_Aglari_ve_YZ_Temelleri.pdf) · 12 slayt
 
-[**Akademik Rapor (12 sayfa)**](deneyler/rapor/Akademik_Rapor.pdf) sunumlardan ayrıdır. Deney protokolleri, sonuç tabloları, sınırlar ve yeniden üretim adımlarını içerir.
+[**Akademik Rapor (10 sayfa)**](deneyler/rapor/Akademik_Rapor.pdf) sunumlardan ayrıdır. Deney protokolleri, sonuç tabloları, sınırlar ve yeniden üretim adımlarını içerir.
 
 <a name="calistir-ve-dogrula"></a>
 

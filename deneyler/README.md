@@ -10,6 +10,8 @@ Bu ek çalışma sekiz ders notundaki yöntemleri birbirine karıştırmadan uyg
 | ADALINE, MADALINE ve MLP | Tek elemanın sınırı ve ağın gerçek bir test üzerindeki performansı nedir? | AND ve MADALINE XOR doğruluk tabloları 4/4 (%100). Digits testinde MLP 433/450 (%96,22), lojistik 440/450 (%97,78). | [Yöntem](sinir_aglari/README.md), [sonuçlar](sinir_aglari/neural-results.json) |
 | Yapay zekâ temelleri | Kural, bulanıklık, arama ve çağrışımlı bellek hangi çıktıyı verir? | GA ve rastgele arama eşit bütçeyle %12 optimum. Hopfield iki bit bozulmada %78,57 geri çağırma. | [Sekiz PDF kapsam haritası, yöntem ve sınırlar](temeller/README.md), [ham sonuçlar](temeller/sonuclar.json) |
 
+[Veri setleri ve gerçek kayıtlar](../docs/veri-setleri.md) · [Iris etkileşimli gösterim ve hareketli önizleme](../README.md#iris-canli)
+
 ## Akademik rapor ve sunumlar
 
 [**Akademik Rapor PDF**](rapor/Akademik_Rapor.pdf): araştırma soruları, hipotezlerin sınırı, deney protokolleri, ham ve yüzdelik sonuçlar, tekrar adımları ve sekiz PDF kapsamı. Rapor sunumlardan ayrı yayımlanır.
@@ -20,7 +22,7 @@ Bu ek çalışma sekiz ders notundaki yöntemleri birbirine karıştırmadan uyg
 3. [K-means ve kümeleme](sunumlar/03_KMeans_ve_Kumeleme.pdf)
 4. [Sinir ağları ve yapay zekâ temelleri](sunumlar/04_Sinir_Aglari_ve_YZ_Temelleri.pdf)
 
-Her sunum yöntemi, sonuçları ve sonuçların sınırlarını ayrı slaytlarda gösterir. Sunumları düzenlemek için [içeriği](sunumlar/icerik.py) değiştirip `python deneyler/sunumlar/icerik.py` ve ardından `python deneyler/sunumlar/uret.py` çalıştırın. PDF üretimi için `reportlab` ve DejaVu Sans gerekir. `--fonts` ile yazı tipi klasörü verilebilir.
+Her sunum yöntemi, sonuçları ve sonuçların sınırlarını ayrı slaytlarda gösterir. Sunumları düzenlemek için [içeriği](sunumlar/icerik.py) değiştirip `python deneyler/sunumlar/icerik.py` ve ardından `python deneyler/sunumlar/uret.py` çalıştırın. PDF üretimi için `reportlab`, Fraunces Bold ve IBM Plex Sans Regular/Bold gerekir. `--fonts`, `fraunces/` ve `ibm-plex-sans/` alt klasörlerini içeren yazı tipi kökünü seçer. Etkileşimli Iris ve GIF: `python deneyler/sunumlar/canli/uret.py`. Digits test kanıtı: `python deneyler/sunumlar/veri_kaniti.py`.
 
 ## Baştan çalıştırma
 
