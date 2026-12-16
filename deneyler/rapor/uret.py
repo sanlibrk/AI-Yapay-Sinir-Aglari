@@ -150,7 +150,7 @@ def build(out, student_number=None):
     r.para('Modeli karmaşıklaştırmak ya da daha fazla girdi eklemek her zaman yarar sağlar mı? Sayısal tahmin, sınıf ayrımı, etiketsiz kümeleme ve öğrenme kuralları, amaçlarına uygun farklı ölçütlerle sınandı. Öğretim amaçlı küçük senaryolar gerçek kayıtlarla karıştırılmadı.')
     r.table([['Deney ailesi','Veri ve kanıt','Kısa bulgu'],
              ['Regresyon','Diabetes; 89 ayrılmış test satırı','10 özellik ile RMSE %15,50 düştü'],
-             ['Sınıflandırma','Iris + Wine; 38 / 45 test satırı','Iris: NB ve orman 35/38; Wine: orman 45/45'],
+             ['Sınıflandırma','Iris ve penguen; 38 / 86 test','Iris: NB ve orman 35/38; Penguen: ağaç ve orman 86/86'],
              ['Kümeleme','Iris; etiket kullanılmadan 150 satır','İç ölçüt k=2; üç tür, üç küme zorunluluğu değil'],
              ['Sinir ağları','Mantık örnekleri + Digits; 450 test görüntüsü','MADALINE XOR’u çözdü; Digits’te lojistik 440/450'],
              ['YZ temelleri','Sentetik ve kesin referanslı küçük deneyler','GA ve rastgele arama aynı optimum oranında']], [1.2,1.7,1.8])
@@ -163,7 +163,7 @@ def build(out, student_number=None):
     r.table([['Veri','Örnek ve özellik','Hedef / protokol'],
              ['Diabetes','442 kişi, 10 başlangıç ölçümü','Bir yıl sonraki ilerleme puanı; 353 eğitim / 89 test'],
              ['Iris','150 bitki, 4 çanak/taç yaprak ölçümü','Sınıflandırma 112 / 38; kümeleme tüm 150, etiketsiz'],
-             ['Wine','178 örnek, 13 kimyasal ölçüm','3 sınıf; 133 eğitim / 45 test'],
+             ['Palmer Penguins','344 saha kaydı; 342 tam, 4 ölçüm','3 tür; 256 eğitim / 86 test'],
              ['Digits','1.797 adet 8×8 gri tonlu görüntü','0–9 rakamları; 1.347 eğitim / 450 test'],
              ['Sentetik örnekler','Mantık tabloları, kontrol, çanta, bellek, SOM','Dört durumun tamamı, arama bütçesi veya ayrı sentetik test']], [1,1.45,2.05])
     r.head('Öğrenme türleri ve veri sızıntısı')
@@ -192,18 +192,19 @@ def build(out, student_number=None):
     r.callout('<b>Sonuç:</b> 10 ölçüm RMSE’yi %15,50, MSE’yi %28,60 ve MAE’yi %18,11 düşürdü. Tek BMI için polinom genişletme, bu taramada kazanç getirmedi.')
     r.end()
 
-    r.begin('03  /  DENETİMLİ SINIFLANDIRMA','Bayes, tek ağaç ve orman','Iris ve Wine • Aynı satırlarda dört yöntem')
+    r.begin('03  /  DENETİMLİ SINIFLANDIRMA','Bayes, tek ağaç ve orman','Iris ve penguen • Aynı satırlarda dört yöntem')
     r.para('<b>Gaussian Naive Bayes:</b> sınıf önselini ve sınıf içindeki özellik yoğunluklarını birleştirir. Varsayım, özelliklerin sınıf bilindiğinde bağımsız olmasıdır. <b>Gini:</b> 1 − Σ p². Örneğin %80/%20 düğümünde safsızlık 0,32’dir. <b>Orman:</b> 100 bootstrap ağacının sınıf olasılıkları ortalanır; aday özellikler her düğümde rastgele alt kümeden gelir.')
     acc_key=next(k for k in cls['scores'][0] if k in ('accuracy_pct','test_accuracy_pct'))
     f1_key=next(k for k in cls['scores'][0] if 'macro_f1' in k and 'cv' not in k)
-    r.table([['Veri','Model','Test doğruluğu (%)','Makro F1 (%)']]+
-            [[s['dataset'].title(),s['model'],n(s[acc_key]),n(s[f1_key])] for s in cls['scores']], [1,2.2,1.4,1.3])
+    r.table([['Veri','Model','Doğru / test','Doğruluk (%)','Makro F1 (%)']]+
+            [[s['dataset'].title(),s['model'],f"{s['correct']}/{s['test_n']}",n(s[acc_key]),n(s[f1_key])] for s in cls['scores']], [1,1.8,1,1.15,1.1])
     r.head('Random Forest  |  ayrılmış test')
     r.bars([(s['dataset'].title(),s[acc_key]) for s in cls['scores'] if s['model']=='Random Forest'],100,' %')
-    r.para('<b>Somut karşılaştırma:</b> Iris’te orman ve Gaussian NB, 38 satırın 35’ini doğru bildi. Orman, çoğunluk modelinin 26 test hatasını 3’e indirdi. Fark +60,53 yüzde puan; göreli hata azalması %88,46. Wine’da ormanın 45/45 sonucu, Gaussian NB’den yalnız bir örnek fazla.')
+    r.para('<b>Somut karşılaştırma:</b> Iris’te orman ve Gaussian NB, 38 satırın 35’ini doğru bildi. Orman, çoğunluğun 26 hatasını 3’e indirdi: +60,53 yüzde puan; göreli hata azalması %88,46. Penguenlerde ağaç ve orman 86/86; Bayes 85/86. Bir örnek, 1,16 yüzde puan fark.')
+    r.para('<b>Saha örneği #296:</b> Gaga 43,2 × 16,6 mm, yüzgeç 187 mm, kütle 2.900 g. Gerçek tür Chinstrap; Bayes Adelie dedi, ağaç ve orman doğru bildi.',after=5)
     r.head('Bayes’in sayısal mantığı')
     r.para('Eşit olasılıkla seçilen iki kavanozda mavi payları 3/7 ve 5/7 ise mavi gelme olasılığı 4/7’dir. Mavi gözlendikten sonra ikinci kavanozun seçilmiş olma olasılığı 5/8 (%62,50). Önsel sonuçla güncellenir.')
-    r.callout('<b>OOB ayrı ölçümdür:</b> Iris %95,54; Wine %96,99. Eğitim örneği, onu bootstrap’a almamış ağaçlarla ölçülür; bu bağımsız test değildir.')
+    r.callout('<b>OOB ayrı ölçümdür:</b> Iris %95,54; penguen %97,27. OOB, örneği görmemiş ağaçlarla ölçülür; ayrı test değildir.')
     r.end()
 
     r.begin('04  /  DENETİMSİZ ÖĞRENME','K-means: kaç küme?','Iris • 150 örnek • 4 standartlaştırılmış özellik')
@@ -314,7 +315,7 @@ def build(out, student_number=None):
              ['temeller/sonuclar.json','Kesin referans, koşu özetleri ve geri çağırma sayıları']], [1.55,2.5])
     r.head('Kaynak ve kapsam')
     r.para('<b>Ders notları:</b> ders1.pdf, ders1_1.pdf, ders2.pdf, Ders04.pdf, ders4_regresyon.pdf, ders5_regresyon_Devam.pdf, ders6_random_forest.pdf ve ADALİNE-MADALİNE.pdf. Dosya–yöntem eşlemesi <b>deneyler/temeller/README.md</b> içinde. CNN, RNN ve Transformer kavramsal kapsamda; bunlar eğitilmedi.')
-    r.para('<b>Veri ve yöntem kaynakları:</b> <link href="https://scikit-learn.org/stable/datasets/toy_dataset.html" color="#006B63">scikit-learn öğretim veri kümeleri</link>; <link href="https://scikit-learn.org/stable/modules/cross_validation.html" color="#006B63">çapraz doğrulama belgeleri</link>; Fisher (1936), <i>The Use of Multiple Measurements in Taxonomic Problems</i>; Breiman (2001), <i>Random Forests</i>; Hopfield (1982), <i>Neural networks and physical systems with emergent collective computational abilities</i>.')
+    r.para('<b>Veri ve yöntem kaynakları:</b> <link href="https://scikit-learn.org/stable/datasets/toy_dataset.html" color="#006B63">scikit-learn öğretim veri kümeleri</link>; Horst, Hill ve Gorman (2020), <link href="https://doi.org/10.5281/zenodo.3960218" color="#006B63">Palmer Penguins</link>; <link href="https://scikit-learn.org/stable/modules/cross_validation.html" color="#006B63">çapraz doğrulama belgeleri</link>; Fisher (1936), <i>The Use of Multiple Measurements in Taxonomic Problems</i>; Breiman (2001), <i>Random Forests</i>; Hopfield (1982), <i>Neural networks and physical systems with emergent collective computational abilities</i>.')
     r.callout('<b>Devam:</b> Tekrar bölünmelerle belirsizlik, dağılım kayması, farklı öğrenme tohumları ve küme kararlılığı ayrı çalışmalar gerektirir.')
     r.end()
     r.c.save()

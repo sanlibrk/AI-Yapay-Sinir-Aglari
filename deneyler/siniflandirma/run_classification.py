@@ -2,6 +2,7 @@
 """Naive Bayes and random-forest comparison on two labelled teaching datasets."""
 
 import argparse
+from types import SimpleNamespace
 import csv
 from html import escape
 import json
@@ -9,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import sklearn
-from sklearn.datasets import load_iris, load_wine
+from sklearn.datasets import load_iris
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_matrix,
@@ -20,7 +21,25 @@ from sklearn.tree import DecisionTreeClassifier
 
 SEED = 42
 MODELS = ("Çoğunluk", "Gaussian NB", "Karar ağacı", "Random Forest")
-DATASETS = {"iris": load_iris, "wine": load_wine}
+PENGUIN_FEATURES = ("bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g")
+
+
+def load_penguins():
+    """Load the vendored Palmer Penguins data; keep only complete measurements."""
+    path = Path(__file__).with_name("data") / "penguins.csv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = [row for row in csv.DictReader(stream)
+                if all(row[key] not in ("", "NA") for key in PENGUIN_FEATURES)]
+    names = sorted({row["species"] for row in rows})
+    return SimpleNamespace(
+        data=np.array([[float(row[key]) for key in PENGUIN_FEATURES] for row in rows]),
+        target=np.array([names.index(row["species"]) for row in rows]),
+        feature_names=PENGUIN_FEATURES,
+        target_names=names,
+    )
+
+
+DATASETS = {"iris": load_iris, "penguen": load_penguins}
 
 
 def models():
@@ -86,7 +105,7 @@ def analyse():
 def render_svg(score_rows):
     """Render the measured values, not hand-copied chart data."""
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" role="img">',
-             '<title>Iris ve Wine sınıflandırma deneyleri: test doğruluğu ve makro F1</title>',
+             '<title>Iris ve Palmer Penguins sınıflandırma deneyleri: test doğruluğu ve makro F1</title>',
              '<rect width="920" height="490" rx="24" fill="#102331"/>',
              '<g font-family="sans-serif" fill="#f0f7f8">',
              '<text x="38" y="55" font-size="31" font-weight="700">Dört model, iki veri seti</text>',

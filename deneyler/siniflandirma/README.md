@@ -2,7 +2,7 @@
 
 **Araştırma sorusu:** Aynı örnekler üzerinde, ekip (Random Forest), tek ağaç ve Gaussian Naive Bayes modelleri, yalnız çoğunluk sınıfını seçen bir modele göre ne kadar iyileşiyor? Aralarındaki sıralama iki veri setinde aynı mı? Bu bölüm bir sınıflandırma deneyidir; doğrusal regresyon deneyinin sayısal hedefi ve hata ölçütleri bu bölümle karşılaştırılmaz.
 
-![Iris ve Wine test sonuçları](results/classification.svg)
+![Iris ve penguen test sonuçları](results/classification.svg)
 
 ## Olasılık, koşullu olasılık ve Bayes
 
@@ -20,8 +20,8 @@ Random Forest 100 ağacı, eğitim verisinden geri koymalı çekilmiş bootstrap
 
 ## Protokol
 
-- Iris: **150 örnek, 4 özellik, 3 tür**. Wine: **178 örnek, 13 özellik, 3 sınıf**. İkisi de scikit-learn ile gelir; indirme gerekmez.
-- Örneklerin %25'i hedefe göre tabakalandırılarak ayrıldı (tohum 42). Iris'te **112 eğitim / 38 test**, Wine'da **133 eğitim / 45 test** örneği kullanıldı. Bütün modeller aynı satırları gördü.
+- Iris: **150 örnek, 4 özellik, 3 tür**. Palmer Penguins: **342 örnek, 4 ölçüm, 3 tür**. Iris scikit-learn ile gelir; penguen CSV’si [depoda](data/penguins.csv), ek indirme gerekmez. Dört ölçümü eksik iki satır dışarıda kaldı. Ada, cinsiyet ve yıl modele verilmedi.
+- Örneklerin %25'i hedefe göre tabakalandırılarak ayrıldı (tohum 42). Iris'te **112 eğitim / 38 test**, penguenlerde **256 eğitim / 86 test** örneği kullanıldı. Bütün modeller aynı satırları gördü.
 - Her model için eğitim kümesinde aynı **5 kat × 3 tekrar** değerlendirmesi yapıldı. Eğitim/test arası veri örtüşmesi ve çapraz doğrulama katlarının sınırları kodda kontrol edilir. Test verisi model seçimine/ağırlık öğrenimine girmez; bu çalışmada hiperparametre araması yapılmadı.
 - Dört karşılaştırıcı: çoğunluk sınıfı, Gaussian NB, Gini ölçütlü tek ağaç ve 100 ağaçlı Random Forest. Kullanılan yöntemler için bu deneyde ölçekleme uygulanmadı.
 - Ana ölçütler **doğruluk** (doğru / toplam) ve **makro F1** (her sınıfın kesinlik/duyarlılık harmonik ortalamasının sınıf ağırlıksız ortalaması). Dengeli doğruluk, sınıf duyarlılıklarının ortalamasıdır; tek etiketli bu deneyde makro duyarlılıkla aynı sayı çıkar. Karışıklık matrislerinde satırlar gerçek, sütunlar tahmin sınıfıdır. CV ortalaması eğitim bölümündeki 15 katın ortalamasıdır; standard sapma model kararlılığına ilişkin betimleyici bilgi verir, %95 güven aralığı değildir.
@@ -34,15 +34,15 @@ Random Forest 100 ağacı, eğitim verisinden geri koymalı çekilmiş bootstrap
 | Iris | Gaussian NB | 35/38 | %92,11 | %92,30 | %96,76 |
 | Iris | Karar ağacı | 34/38 | %89,47 | %89,68 | %94,39 |
 | Iris | Random Forest | 35/38 | %92,11 | %92,30 | %96,17 |
-| Wine | Çoğunluk | 18/45 | %40,00 | %19,05 | %39,86 |
-| Wine | Gaussian NB | 44/45 | %97,78 | %97,97 | %96,28 |
-| Wine | Karar ağacı | 43/45 | %95,56 | %95,65 | %90,47 |
-| Wine | Random Forest | 45/45 | %100,00 | %100,00 | %97,50 |
+| Penguen | Çoğunluk | 38/86 | %44,19 | %20,43 | %44,14 |
+| Penguen | Gaussian NB | 85/86 | %98,84 | %98,56 | %96,09 |
+| Penguen | Karar ağacı | 86/86 | %100,00 | %100,00 | %95,44 |
+| Penguen | Random Forest | 86/86 | %100,00 | %100,00 | %97,52 |
 
 - Iris'te orman ile Gaussian NB, testte **35/38** ile eşit. Ormanın tek ağaca göre farkı yalnız **1 örnek**, yani **2,63 yüzde puan**. Çoğunluk bazına göre orman **60,53 yüzde puan** ileride; hata oranı göreli olarak **%88,46** azaldı (26 hatadan 3 hataya). Yüzde puanı farkı ve göreli azalma aynı sayı değildir.
-- Wine'da orman **45/45**, Gaussian NB **44/45**. Aralarındaki test farkı **2,22 yüzde puan** ve bir örnek. Ormanın OOB doğruluğu Iris'te **%95,54**, Wine'da **%96,99**; test sonucu ile farklı bir tahmin kaynağıdır.
+- Penguenlerde ağaç ve orman **86/86**, Gaussian NB **85/86**. Aralarındaki test farkı **1,16 yüzde puan**, yani bir örnek. Ormanın OOB doğruluğu Iris’te **%95,54**, penguenlerde **%97,27**; bu ayrı test doğruluğu değildir. [Gerçek penguen ölçümü #296](../../docs/veri-setleri.md#3-palmer-penguins-vücut-ölçümlerinden-tür-tahmini) Bayes ile ağaçların hangi noktada ayrıldığını gösterir.
 - Tek ağaç eğitimde her iki sette **%100** doğruydu, fakat testte daha düşük kaldı. Bu desen kapasite ve genelleme farkıyla uyumludur; mekanizmayı veya aşırı öğrenmeyi tek başına kesin olarak kanıtlamaz.
-- Bu sonucun kapsamı iki küçük öğretim veri seti ve tek tutulmuş test ayrımıdır. Wine'da %100, yeni örneklerde sıfır hata garantisi değildir. Modellerin genel üstünlüğü, anlamlı üstünlük, olasılık kalibrasyonu veya başka veri setlerinde çalışma iddia edilmez. Sınıflar düzgün temsil edilen küçük veri setleridir; gerçek hayattaki dağılım kayması ve ağır dengesizlik bu deneyde sınanmadı.
+- Bu sonucun kapsamı iki küçük öğretim veri seti ve tek tutulmuş test ayrımıdır. Penguenlerdeki %100, yeni örneklerde sıfır hata garantisi değildir. Test aynı veri koleksiyonundan rastgele ayrıldı; yeni bir ada veya yıl ayrı tutulup denenmedi. Modellerin genel üstünlüğü, anlamlı üstünlük, olasılık kalibrasyonu veya başka veri setlerinde çalışma iddia edilmez. Sınıflar düzgün temsil edilen küçük veri setleridir; gerçek hayattaki dağılım kayması ve ağır dengesizlik bu deneyde sınanmadı.
 
 ## Çalıştırma ve çıktıların izini sürme
 

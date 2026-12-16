@@ -6,7 +6,7 @@ Dört veri seti **scikit-learn ile yerel olarak** gelir; ayrıca indirilmez. Bu 
 |---|---|---:|---|---:|
 | [Diabetes](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html) | Bir katılımcının başlangıç ölçümleri | 442 × 10 | Bir yıl sonraki sayısal ilerleme puanını tahmin | 353 / 89 |
 | [Iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) | Bir iris çiçeğinin dört ölçümü | 150 × 4 | Tür sınıflandırması; ayrı deneyde etiketsiz gruplama | 112 / 38; kümelemede 150/150 analiz |
-| [Wine](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html) | Bir şarap örneğinin kimyasal analizi | 178 × 13 | Üç kaynak sınıfından birini tahmin | 133 / 45 |
+| [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) | Bir penguenin saha ölçümü | 342 × 4 | Adelie, Chinstrap veya Gentoo türünü tahmin | 256 / 86 |
 | [Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) | Tek bir el yazısı rakamın 8×8 görüntüsü | 1.797 × 64 | Görüntüyü 0–9 sınıflarından birine ata | 1.347 / 450 |
 
 ## 1. Diabetes: Sağlık verisinde sayısal tahmin
@@ -26,13 +26,15 @@ Dört veri seti **scikit-learn ile yerel olarak** gelir; ayrıca indirilmez. Bu 
 
 **Gerçek dünyaya aktarım:** Önceden etiketli ölçümlerle yeni örneğe tür öneren bir botanik aracı ile etiketsiz ölçümleri gruplandırıp araştırmacıya inceleme seti hazırlayan araç farklı ürünlerdir. İkisi de yeni saha koşulları, türler, ölçüm cihazları ve gerçek dağılım değişikliklerine karşı ilave doğrulama gerektirir.
 
-## 3. Wine: Kimyasal profil ile çok sınıflı tanıma
+## 3. Palmer Penguins: Vücut ölçümlerinden tür tahmini
 
-**Girdiler:** Alkol, malik asit, kül, kül alkalinitesi, magnezyum, toplam fenoller, flavonoidler, flavonoid dışı fenoller, proantosiyaninler, renk yoğunluğu, renk tonu, OD280/OD315 optik oranı ve prolin. **Hedef:** Aynı bölgeden üç farklı üzüm çeşidiyle ilişkili kaynak sınıfı; tadım notu, marka veya “kalite puanı” değil. Sınıf dağılımı 59/178 (%33,15), 71/178 (%39,89), 48/178 (%26,97). [Köken ve ölçüm açıklaması](https://scikit-learn.org/stable/datasets/toy_dataset.html#wine-recognition-dataset)
+**Kaynak:** Palmer Takımadaları’nda 2007–2009 döneminde yapılan gerçek saha ölçümleri. [Horst, Hill ve Gorman, Palmer Penguins veri paketi](https://allisonhorst.github.io/palmerpenguins/) · [Depodaki özgün CSV ve kaynak notu](../deneyler/siniflandirma/data/README.md).
 
-**Gerçek test örneği #7:** Alkol alanı 14,06; malik asit 2,15; magnezyum 121; prolin 1.295. Gerçeği `class_0`. Çoğunluk tahmini `class_1` diyerek yanılıyor; Naive Bayes, karar ağacı ve orman bu satırda doğru. Toplam 45 test örneğinde ormanın %100 alması, kaynağı bilinmeyen bütün numunelerde veya başka laboratuvarlarda hatasızlık garantisi değildir. [Gerçek/test tahmin tablosu](../deneyler/siniflandirma/results/predictions.csv) · [Genel ölçüler](../deneyler/siniflandirma/results/scores.csv)
+**Girdiler:** Gaganın uzunluğu ve derinliği (mm), yüzgeç uzunluğu (mm), vücut kütlesi (g). Ada, yıl ve cinsiyet alınmadı; tür alanı yalnız hedef. 344 kaydın ikisinde ölçümler eksik olduğundan bu satırlar elendi; 342 tam kayıt kaldı. Sınıf dağılımı: Adelie 151/342 (%44,15), Chinstrap 68/342 (%19,88), Gentoo 123/342 (%35,96). Aynı tabakalı ayrımda 256 eğitim ve 86 test örneği kullanıldı. Çapraz doğrulama yalnız eğitimde yapıldı.
 
-**Gerçek dünyaya aktarım:** Kimyasal cihaz çıktılarından üretim partilerindeki sapmaları incelemek, olası kaynak uyuşmazlıklarını laboratuvar uzmanına işaretlemek için benzer kurulum uygulanabilir. Sınıf etiketlerinin kalitesi, laboratuvar kalibrasyonu, bölgeler ve yıllar arası farklar hesaba katılmalıdır.
+**Gerçek test örneği #296:** Gaga 43,2 × 16,6 mm; yüzgeç 187 mm, kütle 2.900 g. Etiket **Chinstrap**. Çoğunluk ve Gaussian NB **Adelie** tahmin etti; karar ağacı ve orman doğru bildi. Bu, eğitimde görülmeyen ve yöntemlerin farklı sonuç verdiği bir örnektir; genel başarı 86 test kaydının tamamından hesaplandı. [Tekil tahminler](../deneyler/siniflandirma/results/predictions.csv) · [Genel sonuçlar](../deneyler/siniflandirma/results/scores.csv)
+
+**Gerçek dünyaya aktarım:** Model, ölçümlerden saha araştırmacısına bir tür önerisi sunabilir. Bağımsız bir ada veya yıl üzerinde doğrulanmadı; ölçüm koşulları ve tür dağılımı değişirse sonuçlar yeniden ölçülmelidir. Bu deney popülasyon tahmini yapmıyor.
 
 ## 4. Digits: Bir görüntü nasıl sayısal girdiye dönüşür?
 
@@ -56,13 +58,14 @@ Dört veri seti **scikit-learn ile yerel olarak** gelir; ayrıca indirilmez. Bu 
 Aşağıdaki kod, kurulumu yapılmış proje ortamında çalışır. Kullanılan indeksler yükleyiciden dönen sıra numarasıdır. Ayırma doğrulaması, regresyonun %20 test ve sınıflandırmanın tabakalı %25 test protokolünü yeniden kurar. Kümeleme için ayrı eğitim/test doğrulaması değildir.
 
 ```python
-from sklearn.datasets import load_diabetes, load_iris, load_wine, load_digits
+from sklearn.datasets import load_diabetes, load_iris, load_digits
+from deneyler.siniflandirma.run_classification import load_penguins
 from sklearn.model_selection import train_test_split
 
 cases = [
     ("Diabetes", load_diabetes(scaled=False), 0, 0.20),
     ("Iris", load_iris(), 134, 0.25),
-    ("Wine", load_wine(), 7, 0.25),
+    ("Palmer Penguins", load_penguins(), 296, 0.25),
     ("Digits", load_digits(), 4, 0.25),
 ]
 for name, data, row, ratio in cases:
@@ -73,7 +76,7 @@ for name, data, row, ratio in cases:
     )
     assert row in test
     target = data.target[row]
-    if name in {"Iris", "Wine"}:
+    if name in {"Iris", "Palmer Penguins"}:
         target = data.target_names[target]
     features = (data.images[row].astype(int) if name == "Digits"
                 else dict(zip(data.feature_names, data.data[row])))

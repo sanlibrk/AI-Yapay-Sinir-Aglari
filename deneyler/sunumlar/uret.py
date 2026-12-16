@@ -8,16 +8,19 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
-from sklearn.datasets import load_diabetes,load_iris,load_wine,load_digits
+from sklearn.datasets import load_diabetes,load_iris,load_digits
+from sys import path as module_path
 
 P=Path(__file__).resolve().parent; E=P.parent
+module_path.insert(0, str(E))
+from siniflandirma.run_classification import load_penguins
 ap=argparse.ArgumentParser();ap.add_argument('--fonts',type=Path,default=Path('/usr/share/fonts/truetype/artifacts'));args=ap.parse_args()
 font_files={'Head':'fraunces/Fraunces_700Bold.ttf','Sans':'ibm-plex-sans/IBMPlexSans_400Regular.ttf','Bold':'ibm-plex-sans/IBMPlexSans_700Bold.ttf'}
 for k,v in font_files.items(): pdfmetrics.registerFont(TTFont(k,str(args.fonts/v)))
 def J(path):return json.loads((E/path).read_text())
 R=J('regresyon/sonuclar.json'); N=J('sinir_aglari/neural-results.json'); F=J('temeller/sonuclar.json')
 S=J('siniflandirma/results/results.json');K=J('kumeleme/sonuclar/sonuclar.json');D=J('sunumlar/veri_kaniti.json')
-iris=load_iris(); wine=load_wine(); digits=load_digits(); dia=load_diabetes(scaled=False)
+iris=load_iris(); penguins=load_penguins(); digits=load_digits(); dia=load_diabetes(scaled=False)
 with (E/'kumeleme/sonuclar/ornek_kumeleri.csv').open() as f: assign=list(csv.DictReader(f))
 with (E/'kumeleme/sonuclar/k_taramasi.csv').open() as f: kval=list(csv.DictReader(f))
 with (E/'siniflandirma/results/predictions.csv').open() as f: classpred=list(csv.DictReader(f))
@@ -93,14 +96,14 @@ def example_diab(c,x,y,accent):
 def extras(i):
     return [
       [('Test satırı #0: gerçek ve tahmin','Diabetes’te tek satırı veri kaynağından tahmine kadar okuyalım.',[('Model neyi görüyor?','59 yaş, BMI 32,1 ve kan basıncı 101. Çoklu model bu satırdaki toplam 10 başlangıç ölçümünü kullanıyor.'),('Hedef ve tahmin','Gerçek sonuç 151. BMI modeli 213,61; çoklu model 210,74 tahmin etti. Bu kayıtta ikisi de yüksek kaldı.'),('Yorum','Bu tek örnek genel performans değildir. %15,50 iyileşme 89 kaydın RMSE karşılaştırmasıdır.')],'patient')],
-      [('Iris ve Wine: iki farklı ölçüm','Bir çiçek kaydıyla bir laboratuvar örneği aynı şey değildir.',[('Iris · 150 × 4','Dört uzunluk/genişlik ölçümü santimetre cinsindendir. Etiket setosa, versicolor veya virginica.'),('Wine · 178 × 13','Alkol, flavonoidler, renk yoğunluğu ve diğer kimyasal ölçümler, üç çeşide ait sınıfı tahmin eder; kalite puanı değildir.'),('Gerçek satır #134','Iris testinde #134 virginica; Random Forest versicolor dedi. Bu örnek arşivdeki test tahmininden seçildi.')],'classdata')],
+      [('Iris ve Palmer Penguins','Aynı yöntemler çiçek ve penguen saha ölçümlerinde deneniyor.',[('Iris · 150 × 4','Dört uzunluk/genişlik ölçümü santimetre cinsindendir. Etiket setosa, versicolor veya virginica.'),('Penguen · 342 × 4','Gaga, yüzgeç ve kütle ölçümleriyle üç tür tahmin edilir. Ölçümleri eksik iki kayıt çıkarıldı; ada, yıl ve cinsiyet modele girmedi.'),('Gerçek penguen #296','Tür Chinstrap. Gaussian NB Adelie dedi; ağaç ve orman doğru bildi. Ölçümler sağda, Iris hatası son slaytta.')],'classdata')],
       [('Aynı Iris satırı, bu kez etiketsiz','Kümeleme deneyinde dört ölçüm var; tür sütunu eğitimde kapalı.',[('Ölçüm satırı #7','Çanak yaprak 5,0 × 3,4 cm; taç yaprak 1,5 × 0,2 cm. Bu satır gerçek Iris kaydıdır.'),('İşlenen veri','Dört sütun standartlaştırılır. Atama bu 4B uzayda en yakın merkeze yapılır; sağdaki iki eksen yalnız okunur bir görünüm.'),('Uygulama karşılığı','Etiketi olmayan ölçümlerde grupları keşfetmeye yarar. Küme bir tür adı ya da teşhis değildir.')],'irisdata')],
       [('Digits: piksellerden model hatasına','450 ayrı test görüntüsünden seçilmiş dört örnek; görsel açıklama, örneklem değil.',[('Veri','1.797 el yazısı rakam örneği. Her örnek 8 × 8, yani 64 adet 0–16 yoğunluk girdisi. Hedef 0–9.'),('İki model aynı görüntüyü gördü','430 örnekte ikisi doğru, 10’da yalnız lojistik, 3’te yalnız MLP, 7’sinde ikisi de yanlış.'),('Örnek niye var?','Sağdaki her kart bir durumdan seçildi. Başarı yüzdesi bu dört görselden değil, 450 kayıttan gelir.')],'digits')]
     ][i]
 def visual(c,i,mode,accent,soft):
     x,y,w,h=665,94,554,453;rect(c,x,y,w,h,soft,18)
     a=x+22;top=y+h-35
-    dataTitle={'patient':'Gerçek test kaydı #0 · Diabetes','regbars':'Test RMSE · 89 ortak kayıt','poly':'Polinom derece taraması · RMSE','regflow':'Ham kayıt → eğitim → test','regplot':'89 test kaydı · Gerçek ve tahmin','classdata':'Gerçek test satırı · Iris #134','classbars':'Şarap sınıfı · 45 test örneği','bayes':'Bir mavi top gözlendiğinde','matrix':'Random Forest · Iris test matrisi','classflow':'İki veri seti · aynı deney kurgusu','irisdata':'Iris ölçümleri · taç yapraklar','irisk':'Etiketsiz k seçimi · 150 kayıt','iriscomp':'K-means ve Ward · karşılaştırma','irisflow':'Etiketi kapat, sonra denetle','digits':'Dört gerçek test görüntüsü','digitbars':'Digits · 450 ayrılmış test','xor':'AND ve XOR · tüm girişler','found':'Sentetik ve kontrollü örnekler','som':'Kohonen · kuantalama hatası','nnflow':'Görüntüden sınıfa · Digits'}[mode]
+    dataTitle={'patient':'Gerçek test kaydı #0 · Diabetes','regbars':'Test RMSE · 89 ortak kayıt','poly':'Polinom derece taraması · RMSE','regflow':'Ham kayıt → eğitim → test','regplot':'89 test kaydı · Gerçek ve tahmin','classdata':'Gerçek test satırı · Penguen #296','classbars':'Penguen türü · 86 test örneği','bayes':'Bir mavi top gözlendiğinde','matrix':'Random Forest · Iris test matrisi','classflow':'İki veri seti · aynı deney kurgusu','irisdata':'Iris ölçümleri · taç yapraklar','irisk':'Etiketsiz k seçimi · 150 kayıt','iriscomp':'K-means ve Ward · karşılaştırma','irisflow':'Etiketi kapat, sonra denetle','digits':'Dört gerçek test görüntüsü','digitbars':'Digits · 450 ayrılmış test','xor':'AND ve XOR · tüm girişler','found':'Sentetik ve kontrollü örnekler','som':'Kohonen · kuantalama hatası','nnflow':'Görüntüden sınıfa · Digits'}[mode]
     title(c,a,top,dataTitle,accent)
     if mode=='patient':example_diab(c,a,top-48,accent)
     elif mode=='regbars':
@@ -118,13 +121,15 @@ def visual(c,i,mode,accent,soft):
         card(c,a,y+93,244,111,accent,'GİRDİ','10 sütun','Yaş, BMI, kan basıncı vb.')
         card(c,a+256,y+93,244,111,accent,'HEDEF','1 yıl','İlerleme puanı, tanı değil.')
     elif mode=='classdata':
-        u=iris.data[134];pred=next(z for z in classpred if z['dataset']=='iris' and z['model']=='Random Forest' and z['row']=='134')
-        rows(c,a,top-52,506,['Çanak U.','Çanak G.','Taç U.','Taç G.'],[[fmt(v,1)+' cm' for v in u]],accent)
-        card(c,a,y+180,244,101,accent,'GERÇEK',pred['true'],'Arşivdeki tür etiketi')
-        card(c,a+256,y+180,244,101,accent,'TAHMİN',pred['predicted'],'Random Forest sonucu')
-        rows(c,a,y+138,509,['Veri','Satır','Sütun','Test'],[['Iris','150','4','38'],['Wine','178','13','45']],accent)
+        u=penguins.data[296];pred=next(z for z in classpred if z['dataset']=='penguen' and z['model']=='Gaussian NB' and z['row']=='296')
+        rows(c,a,top-52,506,['Gaga U.','Gaga D.','Yüzgeç','Kütle'],[[fmt(v,1)+' mm' for v in u[:2]]+[fmt(u[2],0)+' mm',fmt(u[3],0)+' g']],accent)
+        card(c,a,y+180,244,101,accent,'GERÇEK',pred['true'],'Random Forest da doğru bildi.')
+        card(c,a+256,y+180,244,101,accent,'GAUSSIAN NB',pred['predicted'],'Bu test kaydında model yanıldı.')
+        rows(c,a,y+138,509,['Veri','Satır','Sütun','Test'],[['Iris','150','4','38'],['Penguen','342','4','86']],accent)
     elif mode=='classbars':
-        bars(c,a,y+65,507,301,['Çoğunluk · 18/45','Gaussian NB · 44/45','Karar ağacı · 43/45','Orman · 45/45'],[40,44/45*100,43/45*100,100],accent,100,['%40,00','%97,78','%95,56','%100'])
+        scores=[r for r in S['scores'] if r['dataset']=='penguen']
+        vals=[r['accuracy_pct'] for r in scores]
+        bars(c,a,y+65,507,301,[f"{r['model']} · {r['correct']}/{r['test_n']}" for r in scores],vals,accent,100,['%'+fmt(v) for v in vals])
     elif mode=='bayes':
         chain(c,a,y+238,508,[('Önsel','A ve B eşit'),('Kanıt','Mavi top'),('Sonsal','A %37,50 · B %62,50')],accent)
         bars(c,a,y+91,505,114,['A | mavi','B | mavi'],[37.5,62.5],accent,100,['%37,50','%62,50'])
@@ -133,10 +138,11 @@ def visual(c,i,mode,accent,soft):
         m=S['confusion']['iris / Random Forest'];m=m['matrix'] if isinstance(m,dict) else m
         matrix(c,a+43,top-90,m,['S','Ve','Vi'],86,accent);para(c,a+322,top-100,180,'Satır gerçek tür, sütun tahmin. Köşegen doğru örnekleri gösterir.',19,color=mute)
         text(c,a,y+43,'35 doğru / 38 test  ·  %92,11',22,'Head',accent)
+        text(c,a,y+16,'Iris #134: Virginica → Versicolor (yanlış).',14,'Bold',mute)
     elif mode=='classflow':
-        chain(c,a,y+239,510,[('Veri','Iris ve Wine'),('Bölme','%25 tabakalı test'),('Eğitim','3 × 5 iç doğrulama'),('Ölçüm','F1 ve doğruluk')],accent)
+        chain(c,a,y+239,510,[('Veri','Iris ve penguen'),('Bölme','%25 tabakalı test'),('Eğitim','3 × 5 iç doğrulama'),('Ölçüm','F1 ve doğruluk')],accent)
         card(c,a,y+82,244,108,accent,'IRIS','112 + 38','Eğitim + ayrı test')
-        card(c,a+255,y+82,244,108,accent,'WINE','133 + 45','Eğitim + ayrı test')
+        card(c,a+255,y+82,244,108,accent,'PENGUEN','256 + 86','Eğitim + ayrı test')
     elif mode=='irisdata':
         scatter(c,a+5,y+107,500,211,iris.data[:,2],iris.data[:,3],[int(r['kmeans']) for r in assign],'Taç yaprak uzunluğu (cm) →','↑ Taç yaprak genişliği (cm)')
         text(c,a,y+47,'Renkler model kümeleri; gerçek tür değil.',16,'Bold',accent)
@@ -176,8 +182,8 @@ def visual(c,i,mode,accent,soft):
         card(c,a+255,y+74,243,107,accent,'DIŞ TEST','450','Seçime veya fit’e girmez.')
 cmap=[['regflow','patient','poly','regbars','poly','regplot','regflow'],['bayes','classdata','classflow','classflow','classbars','bayes','matrix'],['irisflow','irisdata','irisflow','irisk','iriscomp','irisdata'],['nnflow','xor','nnflow','xor','digitbars','digitbars','found','som','xor','digits']]
 coverModes=['patient','classdata','irisdata','digits']
-labels=[('Sağlık ölçümleri','Diabetes · 442 kayıt / 10 özellik'),('Çiçek ve şarap','Iris + Wine · 328 ölçüm'),('Etiketsiz çiçekler','Iris · 150 kayıt / 4 özellik'),('El yazısı ve öğrenme','Digits · 1.797 rakam / 64 piksel')]
-data=[['Diabetes','Veri satırı → tahmin'],['Iris / Wine','Ölçüm → sınıf'],['Iris','Ölçüm → küme'],['Digits','Piksel → rakam']]
+labels=[('Sağlık ölçümleri','Diabetes · 442 kayıt / 10 özellik'),('Çiçek ve penguen','Iris + Palmer Penguins · 492 kayıt'),('Etiketsiz çiçekler','Iris · 150 kayıt / 4 özellik'),('El yazısı ve öğrenme','Digits · 1.797 rakam / 64 piksel')]
+data=[['Diabetes','Veri satırı → tahmin'],['Iris / Penguen','Ölçüm → sınıf'],['Iris','Ölçüm → küme'],['Digits','Piksel → rakam']]
 for i,deck in enumerate(json.loads((P/'icerik.json').read_text())):
     accent,soft,gold=styles[i];file=P/deck['file'];cv=canvas.Canvas(str(file),pagesize=(W,H),invariant=1)
     cv.setTitle(deck['title']);cv.setAuthor('Burak Şanlı')
@@ -208,6 +214,6 @@ for i,deck in enumerate(json.loads((P/'icerik.json').read_text())):
                 top=para(cv,98,top-5,523,sub,19,24)-21
             if top<110:raise ValueError(f'Body exceeds slide: {t}, {top}')
             line(cv,55,85,629,85,accent,1)
-            text(cv,55,64,['VERİ KAYNAĞI  scikit-learn Diabetes', 'VERİ KAYNAĞI  scikit-learn Iris ve Wine', 'VERİ KAYNAĞI  scikit-learn Iris','VERİ KAYNAĞI  scikit-learn Digits veya belirtilen öğretim örneği'][i],12,'Bold',mute)
+            text(cv,55,64,['VERİ KAYNAĞI  scikit-learn Diabetes', 'VERİ KAYNAĞI  scikit-learn Iris · Palmer Penguins (Horst vd.)', 'VERİ KAYNAĞI  scikit-learn Iris','VERİ KAYNAĞI  scikit-learn Digits veya belirtilen öğretim örneği'][i],12,'Bold',mute)
         foot(cv,n,total,i+1);cv.showPage()
     cv.save()

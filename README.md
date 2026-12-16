@@ -12,7 +12,7 @@ Sekiz ders notunu temel alan, beş deney grubu: regresyon, sınıflandırma, kü
 |---|---|---|
 | **Diabetes** | 442 kişi, 10 başlangıç ölçümü, bir yıl sonraki ilerleme puanı | 353 eğitim + 89 test; BMI ve 10 özellikli modeller aynı testte kıyaslandı. [Gerçek kayıt ve kaynak](docs/veri-setleri.md) |
 | **Iris** | 150 çiçek, 4 santimetre ölçümü, 3 tür | Bayes ve ağaçlar tür tahmin etti. K-means ve Ward tür etiketini görmeden grupladı. [Gerçek ölçümler](docs/veri-setleri.md) |
-| **Wine** | 178 analiz, 13 kimyasal ölçüm, 3 çeşit sınıfı | Gaussian NB, tek ağaç ve orman aynı 45 test örneğinde karşılaştırıldı. [Laboratuvar örneği](docs/veri-setleri.md) |
+| **Palmer Penguins** | 342 kullanılabilir gözlem, 4 vücut ölçümü, 3 tür | Gaussian NB, tek ağaç ve orman aynı 86 test örneğinde karşılaştırıldı. [Gerçek saha kaydı](docs/veri-setleri.md#3-palmer-penguins-vücut-ölçümlerinden-tür-tahmini) |
 | **Digits** | 1.797 el yazısı görüntüsü, 8 × 8 piksel, 10 rakam sınıfı | Lojistik regresyon ve MLP aynı 450 ayrılmış görüntüde değerlendirildi. [Gerçek test örnekleri](deneyler/sunumlar/veri_kaniti.json) |
 
 [**Dört veri setinin kaynakları, sütunları ve gerçek test kayıtları**](docs/veri-setleri.md) · [**Hareketli Iris gösterimi**](#iris-canli)
@@ -59,14 +59,14 @@ BMI için en iyi doğrulama sonucu derece 1’den geldi. R², 0,2334’ten 0,452
 
 ## 02 · Bayes, karar ağacı ve Random Forest
 
-**Soru:** Gaussian Naive Bayes, Gini temelli tek ağaç ve bootstrap kullanan orman, çoğunluk sınıfı tahminini ne kadar geçiyor? Iris ve Wine’da modeller aynı tabakalı test ayrımında ölçüldü; 3 × 5 çapraz doğrulama yalnız eğitimde yapıldı.
+**Soru:** Gaussian Naive Bayes, Gini temelli tek ağaç ve bootstrap kullanan orman, çoğunluk sınıfı tahminini ne kadar geçiyor? Iris ve Palmer Penguins’te modeller aynı tabakalı test ayrımında ölçüldü; 3 × 5 çapraz doğrulama yalnız eğitimde yapıldı.
 
 | Test | Çoğunluk | Gaussian NB | Karar ağacı | Random Forest |
 |---|---:|---:|---:|---:|
 | Iris | 12/38 (%31,58) | 35/38 (%92,11) | 34/38 (%89,47) | 35/38 (%92,11) |
-| Wine | 18/45 (%40,00) | 44/45 (%97,78) | 43/45 (%95,56) | 45/45 (%100) |
+| Penguen | 38/86 (%44,19) | 85/86 (%98,84) | 86/86 (%100,00) | 86/86 (%100,00) |
 
-Iris’te Bayes ve orman eşit; Wine’da fark yalnızca bir test örneği (**2,22 yüzde puan**). [Karşılaştırma grafiği](deneyler/siniflandirma/results/classification.svg) · [Tekil tahminler](deneyler/siniflandirma/results/predictions.csv)
+Iris’te Bayes ve orman eşit. Penguenlerde ağaç ile orman bu testte eşit; ikisi de Bayes’ten yalnızca bir örnek (**1,16 yüzde puan**) önde. Bu, yeni saha verilerinde hatasızlık garantisi değil. [Karşılaştırma grafiği](deneyler/siniflandirma/results/classification.svg) · [Tekil tahminler](deneyler/siniflandirma/results/predictions.csv)
 
 [Ayrıntılı yöntem](deneyler/siniflandirma/README.md) · [Çalıştırılabilir kod](deneyler/siniflandirma/run_classification.py) · [Ham sonuçlar](deneyler/siniflandirma/results/scores.csv)
 

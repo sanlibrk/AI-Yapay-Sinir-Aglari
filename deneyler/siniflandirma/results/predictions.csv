@@ -151,183 +151,347 @@ iris,Random Forest,35,setosa,setosa
 iris,Random Forest,23,setosa,setosa
 iris,Random Forest,148,virginica,virginica
 iris,Random Forest,66,versicolor,versicolor
-wine,Çoğunluk,35,class_0,class_1
-wine,Çoğunluk,93,class_1,class_1
-wine,Çoğunluk,7,class_0,class_1
-wine,Çoğunluk,28,class_0,class_1
-wine,Çoğunluk,87,class_1,class_1
-wine,Çoğunluk,42,class_0,class_1
-wine,Çoğunluk,18,class_0,class_1
-wine,Çoğunluk,60,class_1,class_1
-wine,Çoğunluk,98,class_1,class_1
-wine,Çoğunluk,130,class_2,class_1
-wine,Çoğunluk,62,class_1,class_1
-wine,Çoğunluk,102,class_1,class_1
-wine,Çoğunluk,155,class_2,class_1
-wine,Çoğunluk,156,class_2,class_1
-wine,Çoğunluk,20,class_0,class_1
-wine,Çoğunluk,121,class_1,class_1
-wine,Çoğunluk,64,class_1,class_1
-wine,Çoğunluk,22,class_0,class_1
-wine,Çoğunluk,51,class_0,class_1
-wine,Çoğunluk,177,class_2,class_1
-wine,Çoğunluk,143,class_2,class_1
-wine,Çoğunluk,164,class_2,class_1
-wine,Çoğunluk,23,class_0,class_1
-wine,Çoğunluk,48,class_0,class_1
-wine,Çoğunluk,118,class_1,class_1
-wine,Çoğunluk,84,class_1,class_1
-wine,Çoğunluk,10,class_0,class_1
-wine,Çoğunluk,66,class_1,class_1
-wine,Çoğunluk,38,class_0,class_1
-wine,Çoğunluk,94,class_1,class_1
-wine,Çoğunluk,39,class_0,class_1
-wine,Çoğunluk,132,class_2,class_1
-wine,Çoğunluk,100,class_1,class_1
-wine,Çoğunluk,138,class_2,class_1
-wine,Çoğunluk,173,class_2,class_1
-wine,Çoğunluk,108,class_1,class_1
-wine,Çoğunluk,58,class_0,class_1
-wine,Çoğunluk,176,class_2,class_1
-wine,Çoğunluk,134,class_2,class_1
-wine,Çoğunluk,105,class_1,class_1
-wine,Çoğunluk,166,class_2,class_1
-wine,Çoğunluk,112,class_1,class_1
-wine,Çoğunluk,14,class_0,class_1
-wine,Çoğunluk,129,class_1,class_1
-wine,Çoğunluk,76,class_1,class_1
-wine,Gaussian NB,35,class_0,class_0
-wine,Gaussian NB,93,class_1,class_1
-wine,Gaussian NB,7,class_0,class_0
-wine,Gaussian NB,28,class_0,class_0
-wine,Gaussian NB,87,class_1,class_1
-wine,Gaussian NB,42,class_0,class_0
-wine,Gaussian NB,18,class_0,class_0
-wine,Gaussian NB,60,class_1,class_1
-wine,Gaussian NB,98,class_1,class_1
-wine,Gaussian NB,130,class_2,class_2
-wine,Gaussian NB,62,class_1,class_1
-wine,Gaussian NB,102,class_1,class_1
-wine,Gaussian NB,155,class_2,class_2
-wine,Gaussian NB,156,class_2,class_2
-wine,Gaussian NB,20,class_0,class_0
-wine,Gaussian NB,121,class_1,class_1
-wine,Gaussian NB,64,class_1,class_1
-wine,Gaussian NB,22,class_0,class_0
-wine,Gaussian NB,51,class_0,class_0
-wine,Gaussian NB,177,class_2,class_2
-wine,Gaussian NB,143,class_2,class_2
-wine,Gaussian NB,164,class_2,class_2
-wine,Gaussian NB,23,class_0,class_0
-wine,Gaussian NB,48,class_0,class_0
-wine,Gaussian NB,118,class_1,class_1
-wine,Gaussian NB,84,class_1,class_1
-wine,Gaussian NB,10,class_0,class_0
-wine,Gaussian NB,66,class_1,class_0
-wine,Gaussian NB,38,class_0,class_0
-wine,Gaussian NB,94,class_1,class_1
-wine,Gaussian NB,39,class_0,class_0
-wine,Gaussian NB,132,class_2,class_2
-wine,Gaussian NB,100,class_1,class_1
-wine,Gaussian NB,138,class_2,class_2
-wine,Gaussian NB,173,class_2,class_2
-wine,Gaussian NB,108,class_1,class_1
-wine,Gaussian NB,58,class_0,class_0
-wine,Gaussian NB,176,class_2,class_2
-wine,Gaussian NB,134,class_2,class_2
-wine,Gaussian NB,105,class_1,class_1
-wine,Gaussian NB,166,class_2,class_2
-wine,Gaussian NB,112,class_1,class_1
-wine,Gaussian NB,14,class_0,class_0
-wine,Gaussian NB,129,class_1,class_1
-wine,Gaussian NB,76,class_1,class_1
-wine,Karar ağacı,35,class_0,class_0
-wine,Karar ağacı,93,class_1,class_1
-wine,Karar ağacı,7,class_0,class_0
-wine,Karar ağacı,28,class_0,class_0
-wine,Karar ağacı,87,class_1,class_1
-wine,Karar ağacı,42,class_0,class_0
-wine,Karar ağacı,18,class_0,class_0
-wine,Karar ağacı,60,class_1,class_1
-wine,Karar ağacı,98,class_1,class_1
-wine,Karar ağacı,130,class_2,class_2
-wine,Karar ağacı,62,class_1,class_1
-wine,Karar ağacı,102,class_1,class_1
-wine,Karar ağacı,155,class_2,class_2
-wine,Karar ağacı,156,class_2,class_2
-wine,Karar ağacı,20,class_0,class_0
-wine,Karar ağacı,121,class_1,class_1
-wine,Karar ağacı,64,class_1,class_1
-wine,Karar ağacı,22,class_0,class_0
-wine,Karar ağacı,51,class_0,class_0
-wine,Karar ağacı,177,class_2,class_2
-wine,Karar ağacı,143,class_2,class_2
-wine,Karar ağacı,164,class_2,class_2
-wine,Karar ağacı,23,class_0,class_0
-wine,Karar ağacı,48,class_0,class_0
-wine,Karar ağacı,118,class_1,class_1
-wine,Karar ağacı,84,class_1,class_1
-wine,Karar ağacı,10,class_0,class_0
-wine,Karar ağacı,66,class_1,class_1
-wine,Karar ağacı,38,class_0,class_1
-wine,Karar ağacı,94,class_1,class_1
-wine,Karar ağacı,39,class_0,class_0
-wine,Karar ağacı,132,class_2,class_2
-wine,Karar ağacı,100,class_1,class_1
-wine,Karar ağacı,138,class_2,class_2
-wine,Karar ağacı,173,class_2,class_2
-wine,Karar ağacı,108,class_1,class_1
-wine,Karar ağacı,58,class_0,class_0
-wine,Karar ağacı,176,class_2,class_2
-wine,Karar ağacı,134,class_2,class_1
-wine,Karar ağacı,105,class_1,class_1
-wine,Karar ağacı,166,class_2,class_2
-wine,Karar ağacı,112,class_1,class_1
-wine,Karar ağacı,14,class_0,class_0
-wine,Karar ağacı,129,class_1,class_1
-wine,Karar ağacı,76,class_1,class_1
-wine,Random Forest,35,class_0,class_0
-wine,Random Forest,93,class_1,class_1
-wine,Random Forest,7,class_0,class_0
-wine,Random Forest,28,class_0,class_0
-wine,Random Forest,87,class_1,class_1
-wine,Random Forest,42,class_0,class_0
-wine,Random Forest,18,class_0,class_0
-wine,Random Forest,60,class_1,class_1
-wine,Random Forest,98,class_1,class_1
-wine,Random Forest,130,class_2,class_2
-wine,Random Forest,62,class_1,class_1
-wine,Random Forest,102,class_1,class_1
-wine,Random Forest,155,class_2,class_2
-wine,Random Forest,156,class_2,class_2
-wine,Random Forest,20,class_0,class_0
-wine,Random Forest,121,class_1,class_1
-wine,Random Forest,64,class_1,class_1
-wine,Random Forest,22,class_0,class_0
-wine,Random Forest,51,class_0,class_0
-wine,Random Forest,177,class_2,class_2
-wine,Random Forest,143,class_2,class_2
-wine,Random Forest,164,class_2,class_2
-wine,Random Forest,23,class_0,class_0
-wine,Random Forest,48,class_0,class_0
-wine,Random Forest,118,class_1,class_1
-wine,Random Forest,84,class_1,class_1
-wine,Random Forest,10,class_0,class_0
-wine,Random Forest,66,class_1,class_1
-wine,Random Forest,38,class_0,class_0
-wine,Random Forest,94,class_1,class_1
-wine,Random Forest,39,class_0,class_0
-wine,Random Forest,132,class_2,class_2
-wine,Random Forest,100,class_1,class_1
-wine,Random Forest,138,class_2,class_2
-wine,Random Forest,173,class_2,class_2
-wine,Random Forest,108,class_1,class_1
-wine,Random Forest,58,class_0,class_0
-wine,Random Forest,176,class_2,class_2
-wine,Random Forest,134,class_2,class_2
-wine,Random Forest,105,class_1,class_1
-wine,Random Forest,166,class_2,class_2
-wine,Random Forest,112,class_1,class_1
-wine,Random Forest,14,class_0,class_0
-wine,Random Forest,129,class_1,class_1
-wine,Random Forest,76,class_1,class_1
+penguen,Çoğunluk,52,Adelie,Adelie
+penguen,Çoğunluk,48,Adelie,Adelie
+penguen,Çoğunluk,152,Gentoo,Adelie
+penguen,Çoğunluk,248,Gentoo,Adelie
+penguen,Çoğunluk,92,Adelie,Adelie
+penguen,Çoğunluk,74,Adelie,Adelie
+penguen,Çoğunluk,20,Adelie,Adelie
+penguen,Çoğunluk,309,Chinstrap,Adelie
+penguen,Çoğunluk,318,Chinstrap,Adelie
+penguen,Çoğunluk,71,Adelie,Adelie
+penguen,Çoğunluk,268,Gentoo,Adelie
+penguen,Çoğunluk,182,Gentoo,Adelie
+penguen,Çoğunluk,150,Adelie,Adelie
+penguen,Çoğunluk,324,Chinstrap,Adelie
+penguen,Çoğunluk,161,Gentoo,Adelie
+penguen,Çoğunluk,243,Gentoo,Adelie
+penguen,Çoğunluk,50,Adelie,Adelie
+penguen,Çoğunluk,37,Adelie,Adelie
+penguen,Çoğunluk,296,Chinstrap,Adelie
+penguen,Çoğunluk,286,Chinstrap,Adelie
+penguen,Çoğunluk,14,Adelie,Adelie
+penguen,Çoğunluk,194,Gentoo,Adelie
+penguen,Çoğunluk,186,Gentoo,Adelie
+penguen,Çoğunluk,119,Adelie,Adelie
+penguen,Çoğunluk,103,Adelie,Adelie
+penguen,Çoğunluk,118,Adelie,Adelie
+penguen,Çoğunluk,256,Gentoo,Adelie
+penguen,Çoğunluk,205,Gentoo,Adelie
+penguen,Çoğunluk,209,Gentoo,Adelie
+penguen,Çoğunluk,223,Gentoo,Adelie
+penguen,Çoğunluk,129,Adelie,Adelie
+penguen,Çoğunluk,141,Adelie,Adelie
+penguen,Çoğunluk,54,Adelie,Adelie
+penguen,Çoğunluk,148,Adelie,Adelie
+penguen,Çoğunluk,220,Gentoo,Adelie
+penguen,Çoğunluk,288,Chinstrap,Adelie
+penguen,Çoğunluk,166,Gentoo,Adelie
+penguen,Çoğunluk,107,Adelie,Adelie
+penguen,Çoğunluk,99,Adelie,Adelie
+penguen,Çoğunluk,280,Chinstrap,Adelie
+penguen,Çoğunluk,326,Chinstrap,Adelie
+penguen,Çoğunluk,169,Gentoo,Adelie
+penguen,Çoğunluk,61,Adelie,Adelie
+penguen,Çoğunluk,102,Adelie,Adelie
+penguen,Çoğunluk,21,Adelie,Adelie
+penguen,Çoğunluk,301,Chinstrap,Adelie
+penguen,Çoğunluk,59,Adelie,Adelie
+penguen,Çoğunluk,218,Gentoo,Adelie
+penguen,Çoğunluk,174,Gentoo,Adelie
+penguen,Çoğunluk,332,Chinstrap,Adelie
+penguen,Çoğunluk,57,Adelie,Adelie
+penguen,Çoğunluk,91,Adelie,Adelie
+penguen,Çoğunluk,275,Chinstrap,Adelie
+penguen,Çoğunluk,87,Adelie,Adelie
+penguen,Çoğunluk,236,Gentoo,Adelie
+penguen,Çoğunluk,106,Adelie,Adelie
+penguen,Çoğunluk,46,Adelie,Adelie
+penguen,Çoğunluk,121,Adelie,Adelie
+penguen,Çoğunluk,90,Adelie,Adelie
+penguen,Çoğunluk,247,Gentoo,Adelie
+penguen,Çoğunluk,170,Gentoo,Adelie
+penguen,Çoğunluk,315,Chinstrap,Adelie
+penguen,Çoğunluk,188,Gentoo,Adelie
+penguen,Çoğunluk,295,Chinstrap,Adelie
+penguen,Çoğunluk,279,Chinstrap,Adelie
+penguen,Çoğunluk,250,Gentoo,Adelie
+penguen,Çoğunluk,167,Gentoo,Adelie
+penguen,Çoğunluk,1,Adelie,Adelie
+penguen,Çoğunluk,316,Chinstrap,Adelie
+penguen,Çoğunluk,206,Gentoo,Adelie
+penguen,Çoğunluk,130,Adelie,Adelie
+penguen,Çoğunluk,240,Gentoo,Adelie
+penguen,Çoğunluk,267,Gentoo,Adelie
+penguen,Çoğunluk,88,Adelie,Adelie
+penguen,Çoğunluk,302,Chinstrap,Adelie
+penguen,Çoğunluk,116,Adelie,Adelie
+penguen,Çoğunluk,219,Gentoo,Adelie
+penguen,Çoğunluk,79,Adelie,Adelie
+penguen,Çoğunluk,225,Gentoo,Adelie
+penguen,Çoğunluk,203,Gentoo,Adelie
+penguen,Çoğunluk,230,Gentoo,Adelie
+penguen,Çoğunluk,41,Adelie,Adelie
+penguen,Çoğunluk,305,Chinstrap,Adelie
+penguen,Çoğunluk,145,Adelie,Adelie
+penguen,Çoğunluk,153,Gentoo,Adelie
+penguen,Çoğunluk,58,Adelie,Adelie
+penguen,Gaussian NB,52,Adelie,Adelie
+penguen,Gaussian NB,48,Adelie,Adelie
+penguen,Gaussian NB,152,Gentoo,Gentoo
+penguen,Gaussian NB,248,Gentoo,Gentoo
+penguen,Gaussian NB,92,Adelie,Adelie
+penguen,Gaussian NB,74,Adelie,Adelie
+penguen,Gaussian NB,20,Adelie,Adelie
+penguen,Gaussian NB,309,Chinstrap,Chinstrap
+penguen,Gaussian NB,318,Chinstrap,Chinstrap
+penguen,Gaussian NB,71,Adelie,Adelie
+penguen,Gaussian NB,268,Gentoo,Gentoo
+penguen,Gaussian NB,182,Gentoo,Gentoo
+penguen,Gaussian NB,150,Adelie,Adelie
+penguen,Gaussian NB,324,Chinstrap,Chinstrap
+penguen,Gaussian NB,161,Gentoo,Gentoo
+penguen,Gaussian NB,243,Gentoo,Gentoo
+penguen,Gaussian NB,50,Adelie,Adelie
+penguen,Gaussian NB,37,Adelie,Adelie
+penguen,Gaussian NB,296,Chinstrap,Adelie
+penguen,Gaussian NB,286,Chinstrap,Chinstrap
+penguen,Gaussian NB,14,Adelie,Adelie
+penguen,Gaussian NB,194,Gentoo,Gentoo
+penguen,Gaussian NB,186,Gentoo,Gentoo
+penguen,Gaussian NB,119,Adelie,Adelie
+penguen,Gaussian NB,103,Adelie,Adelie
+penguen,Gaussian NB,118,Adelie,Adelie
+penguen,Gaussian NB,256,Gentoo,Gentoo
+penguen,Gaussian NB,205,Gentoo,Gentoo
+penguen,Gaussian NB,209,Gentoo,Gentoo
+penguen,Gaussian NB,223,Gentoo,Gentoo
+penguen,Gaussian NB,129,Adelie,Adelie
+penguen,Gaussian NB,141,Adelie,Adelie
+penguen,Gaussian NB,54,Adelie,Adelie
+penguen,Gaussian NB,148,Adelie,Adelie
+penguen,Gaussian NB,220,Gentoo,Gentoo
+penguen,Gaussian NB,288,Chinstrap,Chinstrap
+penguen,Gaussian NB,166,Gentoo,Gentoo
+penguen,Gaussian NB,107,Adelie,Adelie
+penguen,Gaussian NB,99,Adelie,Adelie
+penguen,Gaussian NB,280,Chinstrap,Chinstrap
+penguen,Gaussian NB,326,Chinstrap,Chinstrap
+penguen,Gaussian NB,169,Gentoo,Gentoo
+penguen,Gaussian NB,61,Adelie,Adelie
+penguen,Gaussian NB,102,Adelie,Adelie
+penguen,Gaussian NB,21,Adelie,Adelie
+penguen,Gaussian NB,301,Chinstrap,Chinstrap
+penguen,Gaussian NB,59,Adelie,Adelie
+penguen,Gaussian NB,218,Gentoo,Gentoo
+penguen,Gaussian NB,174,Gentoo,Gentoo
+penguen,Gaussian NB,332,Chinstrap,Chinstrap
+penguen,Gaussian NB,57,Adelie,Adelie
+penguen,Gaussian NB,91,Adelie,Adelie
+penguen,Gaussian NB,275,Chinstrap,Chinstrap
+penguen,Gaussian NB,87,Adelie,Adelie
+penguen,Gaussian NB,236,Gentoo,Gentoo
+penguen,Gaussian NB,106,Adelie,Adelie
+penguen,Gaussian NB,46,Adelie,Adelie
+penguen,Gaussian NB,121,Adelie,Adelie
+penguen,Gaussian NB,90,Adelie,Adelie
+penguen,Gaussian NB,247,Gentoo,Gentoo
+penguen,Gaussian NB,170,Gentoo,Gentoo
+penguen,Gaussian NB,315,Chinstrap,Chinstrap
+penguen,Gaussian NB,188,Gentoo,Gentoo
+penguen,Gaussian NB,295,Chinstrap,Chinstrap
+penguen,Gaussian NB,279,Chinstrap,Chinstrap
+penguen,Gaussian NB,250,Gentoo,Gentoo
+penguen,Gaussian NB,167,Gentoo,Gentoo
+penguen,Gaussian NB,1,Adelie,Adelie
+penguen,Gaussian NB,316,Chinstrap,Chinstrap
+penguen,Gaussian NB,206,Gentoo,Gentoo
+penguen,Gaussian NB,130,Adelie,Adelie
+penguen,Gaussian NB,240,Gentoo,Gentoo
+penguen,Gaussian NB,267,Gentoo,Gentoo
+penguen,Gaussian NB,88,Adelie,Adelie
+penguen,Gaussian NB,302,Chinstrap,Chinstrap
+penguen,Gaussian NB,116,Adelie,Adelie
+penguen,Gaussian NB,219,Gentoo,Gentoo
+penguen,Gaussian NB,79,Adelie,Adelie
+penguen,Gaussian NB,225,Gentoo,Gentoo
+penguen,Gaussian NB,203,Gentoo,Gentoo
+penguen,Gaussian NB,230,Gentoo,Gentoo
+penguen,Gaussian NB,41,Adelie,Adelie
+penguen,Gaussian NB,305,Chinstrap,Chinstrap
+penguen,Gaussian NB,145,Adelie,Adelie
+penguen,Gaussian NB,153,Gentoo,Gentoo
+penguen,Gaussian NB,58,Adelie,Adelie
+penguen,Karar ağacı,52,Adelie,Adelie
+penguen,Karar ağacı,48,Adelie,Adelie
+penguen,Karar ağacı,152,Gentoo,Gentoo
+penguen,Karar ağacı,248,Gentoo,Gentoo
+penguen,Karar ağacı,92,Adelie,Adelie
+penguen,Karar ağacı,74,Adelie,Adelie
+penguen,Karar ağacı,20,Adelie,Adelie
+penguen,Karar ağacı,309,Chinstrap,Chinstrap
+penguen,Karar ağacı,318,Chinstrap,Chinstrap
+penguen,Karar ağacı,71,Adelie,Adelie
+penguen,Karar ağacı,268,Gentoo,Gentoo
+penguen,Karar ağacı,182,Gentoo,Gentoo
+penguen,Karar ağacı,150,Adelie,Adelie
+penguen,Karar ağacı,324,Chinstrap,Chinstrap
+penguen,Karar ağacı,161,Gentoo,Gentoo
+penguen,Karar ağacı,243,Gentoo,Gentoo
+penguen,Karar ağacı,50,Adelie,Adelie
+penguen,Karar ağacı,37,Adelie,Adelie
+penguen,Karar ağacı,296,Chinstrap,Chinstrap
+penguen,Karar ağacı,286,Chinstrap,Chinstrap
+penguen,Karar ağacı,14,Adelie,Adelie
+penguen,Karar ağacı,194,Gentoo,Gentoo
+penguen,Karar ağacı,186,Gentoo,Gentoo
+penguen,Karar ağacı,119,Adelie,Adelie
+penguen,Karar ağacı,103,Adelie,Adelie
+penguen,Karar ağacı,118,Adelie,Adelie
+penguen,Karar ağacı,256,Gentoo,Gentoo
+penguen,Karar ağacı,205,Gentoo,Gentoo
+penguen,Karar ağacı,209,Gentoo,Gentoo
+penguen,Karar ağacı,223,Gentoo,Gentoo
+penguen,Karar ağacı,129,Adelie,Adelie
+penguen,Karar ağacı,141,Adelie,Adelie
+penguen,Karar ağacı,54,Adelie,Adelie
+penguen,Karar ağacı,148,Adelie,Adelie
+penguen,Karar ağacı,220,Gentoo,Gentoo
+penguen,Karar ağacı,288,Chinstrap,Chinstrap
+penguen,Karar ağacı,166,Gentoo,Gentoo
+penguen,Karar ağacı,107,Adelie,Adelie
+penguen,Karar ağacı,99,Adelie,Adelie
+penguen,Karar ağacı,280,Chinstrap,Chinstrap
+penguen,Karar ağacı,326,Chinstrap,Chinstrap
+penguen,Karar ağacı,169,Gentoo,Gentoo
+penguen,Karar ağacı,61,Adelie,Adelie
+penguen,Karar ağacı,102,Adelie,Adelie
+penguen,Karar ağacı,21,Adelie,Adelie
+penguen,Karar ağacı,301,Chinstrap,Chinstrap
+penguen,Karar ağacı,59,Adelie,Adelie
+penguen,Karar ağacı,218,Gentoo,Gentoo
+penguen,Karar ağacı,174,Gentoo,Gentoo
+penguen,Karar ağacı,332,Chinstrap,Chinstrap
+penguen,Karar ağacı,57,Adelie,Adelie
+penguen,Karar ağacı,91,Adelie,Adelie
+penguen,Karar ağacı,275,Chinstrap,Chinstrap
+penguen,Karar ağacı,87,Adelie,Adelie
+penguen,Karar ağacı,236,Gentoo,Gentoo
+penguen,Karar ağacı,106,Adelie,Adelie
+penguen,Karar ağacı,46,Adelie,Adelie
+penguen,Karar ağacı,121,Adelie,Adelie
+penguen,Karar ağacı,90,Adelie,Adelie
+penguen,Karar ağacı,247,Gentoo,Gentoo
+penguen,Karar ağacı,170,Gentoo,Gentoo
+penguen,Karar ağacı,315,Chinstrap,Chinstrap
+penguen,Karar ağacı,188,Gentoo,Gentoo
+penguen,Karar ağacı,295,Chinstrap,Chinstrap
+penguen,Karar ağacı,279,Chinstrap,Chinstrap
+penguen,Karar ağacı,250,Gentoo,Gentoo
+penguen,Karar ağacı,167,Gentoo,Gentoo
+penguen,Karar ağacı,1,Adelie,Adelie
+penguen,Karar ağacı,316,Chinstrap,Chinstrap
+penguen,Karar ağacı,206,Gentoo,Gentoo
+penguen,Karar ağacı,130,Adelie,Adelie
+penguen,Karar ağacı,240,Gentoo,Gentoo
+penguen,Karar ağacı,267,Gentoo,Gentoo
+penguen,Karar ağacı,88,Adelie,Adelie
+penguen,Karar ağacı,302,Chinstrap,Chinstrap
+penguen,Karar ağacı,116,Adelie,Adelie
+penguen,Karar ağacı,219,Gentoo,Gentoo
+penguen,Karar ağacı,79,Adelie,Adelie
+penguen,Karar ağacı,225,Gentoo,Gentoo
+penguen,Karar ağacı,203,Gentoo,Gentoo
+penguen,Karar ağacı,230,Gentoo,Gentoo
+penguen,Karar ağacı,41,Adelie,Adelie
+penguen,Karar ağacı,305,Chinstrap,Chinstrap
+penguen,Karar ağacı,145,Adelie,Adelie
+penguen,Karar ağacı,153,Gentoo,Gentoo
+penguen,Karar ağacı,58,Adelie,Adelie
+penguen,Random Forest,52,Adelie,Adelie
+penguen,Random Forest,48,Adelie,Adelie
+penguen,Random Forest,152,Gentoo,Gentoo
+penguen,Random Forest,248,Gentoo,Gentoo
+penguen,Random Forest,92,Adelie,Adelie
+penguen,Random Forest,74,Adelie,Adelie
+penguen,Random Forest,20,Adelie,Adelie
+penguen,Random Forest,309,Chinstrap,Chinstrap
+penguen,Random Forest,318,Chinstrap,Chinstrap
+penguen,Random Forest,71,Adelie,Adelie
+penguen,Random Forest,268,Gentoo,Gentoo
+penguen,Random Forest,182,Gentoo,Gentoo
+penguen,Random Forest,150,Adelie,Adelie
+penguen,Random Forest,324,Chinstrap,Chinstrap
+penguen,Random Forest,161,Gentoo,Gentoo
+penguen,Random Forest,243,Gentoo,Gentoo
+penguen,Random Forest,50,Adelie,Adelie
+penguen,Random Forest,37,Adelie,Adelie
+penguen,Random Forest,296,Chinstrap,Chinstrap
+penguen,Random Forest,286,Chinstrap,Chinstrap
+penguen,Random Forest,14,Adelie,Adelie
+penguen,Random Forest,194,Gentoo,Gentoo
+penguen,Random Forest,186,Gentoo,Gentoo
+penguen,Random Forest,119,Adelie,Adelie
+penguen,Random Forest,103,Adelie,Adelie
+penguen,Random Forest,118,Adelie,Adelie
+penguen,Random Forest,256,Gentoo,Gentoo
+penguen,Random Forest,205,Gentoo,Gentoo
+penguen,Random Forest,209,Gentoo,Gentoo
+penguen,Random Forest,223,Gentoo,Gentoo
+penguen,Random Forest,129,Adelie,Adelie
+penguen,Random Forest,141,Adelie,Adelie
+penguen,Random Forest,54,Adelie,Adelie
+penguen,Random Forest,148,Adelie,Adelie
+penguen,Random Forest,220,Gentoo,Gentoo
+penguen,Random Forest,288,Chinstrap,Chinstrap
+penguen,Random Forest,166,Gentoo,Gentoo
+penguen,Random Forest,107,Adelie,Adelie
+penguen,Random Forest,99,Adelie,Adelie
+penguen,Random Forest,280,Chinstrap,Chinstrap
+penguen,Random Forest,326,Chinstrap,Chinstrap
+penguen,Random Forest,169,Gentoo,Gentoo
+penguen,Random Forest,61,Adelie,Adelie
+penguen,Random Forest,102,Adelie,Adelie
+penguen,Random Forest,21,Adelie,Adelie
+penguen,Random Forest,301,Chinstrap,Chinstrap
+penguen,Random Forest,59,Adelie,Adelie
+penguen,Random Forest,218,Gentoo,Gentoo
+penguen,Random Forest,174,Gentoo,Gentoo
+penguen,Random Forest,332,Chinstrap,Chinstrap
+penguen,Random Forest,57,Adelie,Adelie
+penguen,Random Forest,91,Adelie,Adelie
+penguen,Random Forest,275,Chinstrap,Chinstrap
+penguen,Random Forest,87,Adelie,Adelie
+penguen,Random Forest,236,Gentoo,Gentoo
+penguen,Random Forest,106,Adelie,Adelie
+penguen,Random Forest,46,Adelie,Adelie
+penguen,Random Forest,121,Adelie,Adelie
+penguen,Random Forest,90,Adelie,Adelie
+penguen,Random Forest,247,Gentoo,Gentoo
+penguen,Random Forest,170,Gentoo,Gentoo
+penguen,Random Forest,315,Chinstrap,Chinstrap
+penguen,Random Forest,188,Gentoo,Gentoo
+penguen,Random Forest,295,Chinstrap,Chinstrap
+penguen,Random Forest,279,Chinstrap,Chinstrap
+penguen,Random Forest,250,Gentoo,Gentoo
+penguen,Random Forest,167,Gentoo,Gentoo
+penguen,Random Forest,1,Adelie,Adelie
+penguen,Random Forest,316,Chinstrap,Chinstrap
+penguen,Random Forest,206,Gentoo,Gentoo
+penguen,Random Forest,130,Adelie,Adelie
+penguen,Random Forest,240,Gentoo,Gentoo
+penguen,Random Forest,267,Gentoo,Gentoo
+penguen,Random Forest,88,Adelie,Adelie
+penguen,Random Forest,302,Chinstrap,Chinstrap
+penguen,Random Forest,116,Adelie,Adelie
+penguen,Random Forest,219,Gentoo,Gentoo
+penguen,Random Forest,79,Adelie,Adelie
+penguen,Random Forest,225,Gentoo,Gentoo
+penguen,Random Forest,203,Gentoo,Gentoo
+penguen,Random Forest,230,Gentoo,Gentoo
+penguen,Random Forest,41,Adelie,Adelie
+penguen,Random Forest,305,Chinstrap,Chinstrap
+penguen,Random Forest,145,Adelie,Adelie
+penguen,Random Forest,153,Gentoo,Gentoo
+penguen,Random Forest,58,Adelie,Adelie
